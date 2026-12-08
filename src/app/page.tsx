@@ -23,7 +23,7 @@ const nav = [
   { id: "time", label: "Time Tracker", icon: "◷", group: "TOOLS" },
   { id: "analytics", label: "Analytics", icon: "▥", group: "TOOLS" },
   { id: "goals", label: "Goals", icon: "◎", group: "PERSONAL" },
-  { id: "tasks", label: "Tasks", icon: "��", group: "PERSONAL" },
+  { id: "tasks", label: "Tasks", icon: "\u2261", group: "PERSONAL" },
   { id: "habits", label: "Habits", icon: "↗", group: "PERSONAL" },
   { id: "ideas", label: "Ideas", icon: "✧", group: "PERSONAL" },
   { id: "learning", label: "Learning", icon: "▤", group: "PERSONAL" },
