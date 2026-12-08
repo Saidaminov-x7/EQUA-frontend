@@ -71,7 +71,7 @@ export default function Home() {
 
         <div className="content">
           <section className="welcome-row">
-            <div><div className="eyebrow">ПОНЕДЕЛЬНИК, 8 ДЕКАБРЯ 2026</div><h1>Твой личный обзор</h1><p>Собирай цели, знания и проекты в одной системе.</p></div>
+            <div><div className="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО · EQUA</div><h1>Твой личный обзор</h1><p>Собирай цели, знания и проекты в одной системе.</p></div>
             <button className="primary-button">＋ Новая запись</button>
           </section>
 
