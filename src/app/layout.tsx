@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "EQUA — Personal OS",
-  description: "Личная система управления целями, знаниями, привычками и проектами.",
+  title: "EQUA � Personal OS",
+  description: "������ ������� ���������� ������, ��������, ���������� � ���������.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
