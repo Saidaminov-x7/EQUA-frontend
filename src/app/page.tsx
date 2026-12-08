@@ -94,6 +94,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [modal, setModal] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState("");
@@ -155,9 +156,19 @@ export default function Home() {
     if (page === "goals" || page === "projects") payload.status = "active";
     if (page === "habits") payload.cadence = "daily";
     try {
-      await api(`v1/${resource}`, { method: "POST", body: JSON.stringify(payload) });
-      setModal(false); setTitle(""); setDescription(""); setDate(""); await refresh(page);
+      const endpoint = editingId ? "v1/" + resource + "/" + editingId : "v1/" + resource;
+      await api(endpoint, { method: editingId ? "PATCH" : "POST", body: JSON.stringify(payload) });
+      setModal(false); setEditingId(null); setTitle(""); setDescription(""); setDate(""); await refresh(page);
     } catch (e) { setError(e instanceof Error ? e.message : "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ Р·Р°РїРёСЃСЊ"); }
+  }
+
+  function editRecord(row: Row) {
+    setEditingId(row.id);
+    setTitle(String(row.title ?? row.name ?? ""));
+    setDescription(String(row.description ?? row.content ?? ""));
+    const rawDate = row.startsAt ?? row.dueDate ?? row.targetDate;
+    setDate(rawDate ? new Date(String(rawDate)).toISOString().slice(0, 16) : "");
+    setModal(true);
   }
 
   async function deleteRecord(id: string) {
@@ -219,7 +230,7 @@ export default function Home() {
       <header className="topbar">
         <button className="mobile-menu-button" onClick={() => setMobileMenu(!mobileMenu)} aria-label="РћС‚РєСЂС‹С‚СЊ РјРµРЅСЋ">в°</button>
         <label className="global-search"><span>вЊ•</span><input placeholder="Search or type a command" aria-label="РџРѕРёСЃРє" /><kbd>вЊ F</kbd></label>
-        <div className="topbar-actions"><button className="new-project-button" onClick={() => { setPage("projects"); setModal(true); }}>пј‹ <span>New Project</span></button><button className="top-icon" aria-label="РЈРІРµРґРѕРјР»РµРЅРёСЏ">в™§</button><div className="user-avatar">{(user.name || user.email).slice(0, 1).toUpperCase()}</div></div>
+        <div className="topbar-actions"><button className="new-project-button" onClick={() => { setPage("projects"); setEditingId(null); setTitle(""); setDescription(""); setDate(""); setModal(true); }}>пј‹ <span>New Project</span></button><button className="top-icon" aria-label="РЈРІРµРґРѕРјР»РµРЅРёСЏ">в™§</button><div className="user-avatar">{(user.name || user.email).slice(0, 1).toUpperCase()}</div></div>
       </header>
 
       <div className="content">
@@ -241,7 +252,7 @@ export default function Home() {
           {page === "insights" ? <article className="panel empty-state"><div className="empty-icon">вњ§</div><h2>AI Insights РµС‰С‘ РЅРµ РїРѕРґРєР»СЋС‡С‘РЅ</h2><p>РќРёРєР°РєРёРµ СЂРµРєРѕРјРµРЅРґР°С†РёРё РЅРµ РіРµРЅРµСЂРёСЂСѓСЋС‚СЃСЏ Рё РЅРµ РїРѕРєР°Р·С‹РІР°СЋС‚СЃСЏ РєР°Рє СЂРµР°Р»СЊРЅС‹Рµ, РїРѕРєР° РЅРµ РЅР°СЃС‚СЂРѕРµРЅ AI-РїСЂРѕРІР°Р№РґРµСЂ.</p></article>
           : page === "analytics" ? <div className="metrics-grid analytics-metrics">{metricCards.map(card => <article className="metric-card" key={card.label}><div className="metric-top"><span>{card.label}</span></div><div className="metric-value">{card.value}</div><div className="metric-note">{card.note}</div></article>)}</div>
           : page === "time" ? <div className="time-page-grid"><article className="timer-card large-timer"><div className="timer-heading"><span>Time Tracker</span>{timerStarted === null ? <button className="timer-start" onClick={() => setTimerStarted(Date.now())}>в–¶ Start</button> : <button className="timer-stop" onClick={stopTimer}>в–  Stop & Save</button>}</div><input className="timer-name" value={timerTitle} onChange={e => setTimerTitle(e.target.value)} /><div className="large-clock">{new Date(currentElapsed * 1000).toISOString().slice(11, 19)}</div><p>РЎРµСЃСЃРёСЏ СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ РІ РёСЃС‚РѕСЂРёСЋ РїРѕСЃР»Рµ РѕСЃС‚Р°РЅРѕРІРєРё.</p></article><article className="panel"><h2>Recent sessions</h2>{(dashboard?.timeEntries ?? []).length ? dashboard!.timeEntries.slice().reverse().map(entry => <div className="record-row" key={entry.id}><strong>{rowsTitle(entry)}</strong><span>{duration(Number(entry.durationSec ?? 0))}</span></div>) : <div className="empty-inline">РЎРѕС…СЂР°РЅС‘РЅРЅС‹С… СЃРµСЃСЃРёР№ РїРѕРєР° РЅРµС‚.</div>}</article></div>
-          : <article className="panel records-panel">{loading ? <div className="empty-state">Р—Р°РіСЂСѓР·РєР°вЂ¦</div> : rows.length ? rows.map(row => <div className="record-row" key={row.id}><div><strong>{rowsTitle(row)}</strong><small>{String(row.description ?? row.content ?? row.status ?? "")}</small></div><div className="record-actions">{page === "tasks" && row.status !== "completed" && <button className="record-action" onClick={() => updateRecord(row.id, { status: "completed", completedAt: new Date().toISOString() })}>Complete</button>}{page === "tasks" && row.status === "completed" && <span className="record-done">Completed</span>}{page === "habits" && <button className="record-action" onClick={() => checkInHabit(row.id)}>Check in</button>}{page === "goals" && <button className="record-action" onClick={() => updateRecord(row.id, { progress: Math.min(100, Number(row.progress ?? 0) + 10) })}>{String(row.progress ?? 0)}% · +10%</button>}<button className="delete-button" onClick={() => deleteRecord(row.id)} aria-label="Delete">×</button></div></div>) : <div className="empty-state"><div className="empty-icon">{activeNav?.icon}</div><h2>РџРѕРєР° Р·РґРµСЃСЊ РїСѓСЃС‚Рѕ</h2><p>Р”РѕР±Р°РІСЊ РїРµСЂРІСѓСЋ Р·Р°РїРёСЃСЊ. Р—РґРµСЃСЊ Р±СѓРґСѓС‚ РѕС‚РѕР±СЂР°Р¶Р°С‚СЊСЃСЏ С‚РѕР»СЊРєРѕ С‚РІРѕРё СЂРµР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ.</p><button className="new-project-button" onClick={() => setModal(true)}>пј‹ <span>РЎРѕР·РґР°С‚СЊ Р·Р°РїРёСЃСЊ</span></button></div>}</article>}
+          : <article className="panel records-panel">{loading ? <div className="empty-state">Р—Р°РіСЂСѓР·РєР°вЂ¦</div> : rows.length ? rows.map(row => <div className="record-row" key={row.id}><div><strong>{rowsTitle(row)}</strong><small>{String(row.description ?? row.content ?? row.status ?? "")}</small></div><div className="record-actions">{page === "tasks" && row.status !== "completed" && <button className="record-action" onClick={() => updateRecord(row.id, { status: "completed", completedAt: new Date().toISOString() })}>Complete</button>}{page === "tasks" && row.status === "completed" && <span className="record-done">Completed</span>}{page === "habits" && <button className="record-action" onClick={() => checkInHabit(row.id)}>Check in</button>}{page === "goals" && <button className="record-action" onClick={() => updateRecord(row.id, { progress: Math.min(100, Number(row.progress ?? 0) + 10) })}>{String(row.progress ?? 0)}% · +10%</button>}<button className="record-action" onClick={() => editRecord(row)}>Edit</button><button className="delete-button" onClick={() => deleteRecord(row.id)} aria-label="Delete">×</button></div></div>) : <div className="empty-state"><div className="empty-icon">{activeNav?.icon}</div><h2>РџРѕРєР° Р·РґРµСЃСЊ РїСѓСЃС‚Рѕ</h2><p>Р”РѕР±Р°РІСЊ РїРµСЂРІСѓСЋ Р·Р°РїРёСЃСЊ. Р—РґРµСЃСЊ Р±СѓРґСѓС‚ РѕС‚РѕР±СЂР°Р¶Р°С‚СЊСЃСЏ С‚РѕР»СЊРєРѕ С‚РІРѕРё СЂРµР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ.</p><button className="new-project-button" onClick={() => setModal(true)}>пј‹ <span>РЎРѕР·РґР°С‚СЊ Р·Р°РїРёСЃСЊ</span></button></div>}</article>}
         </>}
         {error && <div className="global-error" role="alert">{error}<button onClick={() => setError("")}>Г—</button></div>}
         <footer className="footer-note">EQUA <span>В·</span> Personal Operating System</footer>
