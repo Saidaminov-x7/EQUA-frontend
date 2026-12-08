@@ -231,4 +231,4 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
  .topbar-actions{gap:5px}
  .new-project-button{padding:9px 10px}
  .welcome-row h1{font-size:24px}
-}
+}.record-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.record-action{border:1px solid #4a3d70;background:#29213d;color:#cbbcff;border-radius:18px;padding:7px 11px;font-size:10px;white-space:nowrap}.record-action:hover{background:#3a2d58}.record-done{font-size:10px;color:#68c796}.delete-button{padding:4px 8px}

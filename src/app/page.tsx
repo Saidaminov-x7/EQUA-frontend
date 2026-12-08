@@ -149,7 +149,7 @@ export default function Home() {
     const field = page === "projects" ? "name" : "title";
     const payload: Record<string, unknown> = { [field]: title.trim() };
     if (description.trim()) payload[page === "ideas" || page === "notes" ? "content" : "description"] = description.trim();
-    if (date) payload[page === "calendar" ? "startsAt" : page === "tasks" || page === "goals" ? "dueDate" : "targetDate"] = new Date(date).toISOString();
+    if (date) payload[page === "calendar" ? "startsAt" : page === "tasks" ? "dueDate" : "targetDate"] = new Date(date).toISOString();
     if (page === "events") payload.startsAt = new Date(date || Date.now()).toISOString();
     if (page === "tasks") { payload.status = "todo"; payload.priority = 2; }
     if (page === "goals" || page === "projects") payload.status = "active";
@@ -165,6 +165,18 @@ export default function Home() {
     if (!resource || !window.confirm("РЈРґР°Р»РёС‚СЊ СЌС‚Сѓ Р·Р°РїРёСЃСЊ?")) return;
     try { await api(`v1/${resource}/${id}`, { method: "DELETE" }); await refresh(page); }
     catch (e) { setError(e instanceof Error ? e.message : "РќРµ СѓРґР°Р»РѕСЃСЊ СѓРґР°Р»РёС‚СЊ Р·Р°РїРёСЃСЊ"); }
+  }
+
+  async function updateRecord(id: string, patch: Record<string, unknown>) {
+    const resource = resourceByPage[page];
+    if (!resource) return;
+    try { await api("v1/" + resource + "/" + id, { method: "PATCH", body: JSON.stringify(patch) }); await refresh(page); }
+    catch (e) { setError(e instanceof Error ? e.message : "Could not update record"); }
+  }
+
+  async function checkInHabit(id: string) {
+    try { await api("v1/habits/" + id + "/check-in", { method: "POST", body: "{}" }); await refresh(page); }
+    catch (e) { setError(e instanceof Error ? e.message : "Could not check in habit"); }
   }
 
   async function stopTimer() {
@@ -229,7 +241,7 @@ export default function Home() {
           {page === "insights" ? <article className="panel empty-state"><div className="empty-icon">вњ§</div><h2>AI Insights РµС‰С‘ РЅРµ РїРѕРґРєР»СЋС‡С‘РЅ</h2><p>РќРёРєР°РєРёРµ СЂРµРєРѕРјРµРЅРґР°С†РёРё РЅРµ РіРµРЅРµСЂРёСЂСѓСЋС‚СЃСЏ Рё РЅРµ РїРѕРєР°Р·С‹РІР°СЋС‚СЃСЏ РєР°Рє СЂРµР°Р»СЊРЅС‹Рµ, РїРѕРєР° РЅРµ РЅР°СЃС‚СЂРѕРµРЅ AI-РїСЂРѕРІР°Р№РґРµСЂ.</p></article>
           : page === "analytics" ? <div className="metrics-grid analytics-metrics">{metricCards.map(card => <article className="metric-card" key={card.label}><div className="metric-top"><span>{card.label}</span></div><div className="metric-value">{card.value}</div><div className="metric-note">{card.note}</div></article>)}</div>
           : page === "time" ? <div className="time-page-grid"><article className="timer-card large-timer"><div className="timer-heading"><span>Time Tracker</span>{timerStarted === null ? <button className="timer-start" onClick={() => setTimerStarted(Date.now())}>в–¶ Start</button> : <button className="timer-stop" onClick={stopTimer}>в–  Stop & Save</button>}</div><input className="timer-name" value={timerTitle} onChange={e => setTimerTitle(e.target.value)} /><div className="large-clock">{new Date(currentElapsed * 1000).toISOString().slice(11, 19)}</div><p>РЎРµСЃСЃРёСЏ СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ РІ РёСЃС‚РѕСЂРёСЋ РїРѕСЃР»Рµ РѕСЃС‚Р°РЅРѕРІРєРё.</p></article><article className="panel"><h2>Recent sessions</h2>{(dashboard?.timeEntries ?? []).length ? dashboard!.timeEntries.slice().reverse().map(entry => <div className="record-row" key={entry.id}><strong>{rowsTitle(entry)}</strong><span>{duration(Number(entry.durationSec ?? 0))}</span></div>) : <div className="empty-inline">РЎРѕС…СЂР°РЅС‘РЅРЅС‹С… СЃРµСЃСЃРёР№ РїРѕРєР° РЅРµС‚.</div>}</article></div>
-          : <article className="panel records-panel">{loading ? <div className="empty-state">Р—Р°РіСЂСѓР·РєР°вЂ¦</div> : rows.length ? rows.map(row => <div className="record-row" key={row.id}><div><strong>{rowsTitle(row)}</strong><small>{String(row.description ?? row.content ?? row.status ?? "")}</small></div><button className="delete-button" onClick={() => deleteRecord(row.id)} aria-label="РЈРґР°Р»РёС‚СЊ">Г—</button></div>) : <div className="empty-state"><div className="empty-icon">{activeNav?.icon}</div><h2>РџРѕРєР° Р·РґРµСЃСЊ РїСѓСЃС‚Рѕ</h2><p>Р”РѕР±Р°РІСЊ РїРµСЂРІСѓСЋ Р·Р°РїРёСЃСЊ. Р—РґРµСЃСЊ Р±СѓРґСѓС‚ РѕС‚РѕР±СЂР°Р¶Р°С‚СЊСЃСЏ С‚РѕР»СЊРєРѕ С‚РІРѕРё СЂРµР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ.</p><button className="new-project-button" onClick={() => setModal(true)}>пј‹ <span>РЎРѕР·РґР°С‚СЊ Р·Р°РїРёСЃСЊ</span></button></div>}</article>}
+          : <article className="panel records-panel">{loading ? <div className="empty-state">Р—Р°РіСЂСѓР·РєР°вЂ¦</div> : rows.length ? rows.map(row => <div className="record-row" key={row.id}><div><strong>{rowsTitle(row)}</strong><small>{String(row.description ?? row.content ?? row.status ?? "")}</small></div><div className="record-actions">{page === "tasks" && row.status !== "completed" && <button className="record-action" onClick={() => updateRecord(row.id, { status: "completed", completedAt: new Date().toISOString() })}>Complete</button>}{page === "tasks" && row.status === "completed" && <span className="record-done">Completed</span>}{page === "habits" && <button className="record-action" onClick={() => checkInHabit(row.id)}>Check in</button>}{page === "goals" && <button className="record-action" onClick={() => updateRecord(row.id, { progress: Math.min(100, Number(row.progress ?? 0) + 10) })}>{String(row.progress ?? 0)}% · +10%</button>}<button className="delete-button" onClick={() => deleteRecord(row.id)} aria-label="Delete">×</button></div></div>) : <div className="empty-state"><div className="empty-icon">{activeNav?.icon}</div><h2>РџРѕРєР° Р·РґРµСЃСЊ РїСѓСЃС‚Рѕ</h2><p>Р”РѕР±Р°РІСЊ РїРµСЂРІСѓСЋ Р·Р°РїРёСЃСЊ. Р—РґРµСЃСЊ Р±СѓРґСѓС‚ РѕС‚РѕР±СЂР°Р¶Р°С‚СЊСЃСЏ С‚РѕР»СЊРєРѕ С‚РІРѕРё СЂРµР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ.</p><button className="new-project-button" onClick={() => setModal(true)}>пј‹ <span>РЎРѕР·РґР°С‚СЊ Р·Р°РїРёСЃСЊ</span></button></div>}</article>}
         </>}
         {error && <div className="global-error" role="alert">{error}<button onClick={() => setError("")}>Г—</button></div>}
         <footer className="footer-note">EQUA <span>В·</span> Personal Operating System</footer>
