@@ -29,7 +29,7 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
   if (isMutation && request.method !== "DELETE") body = await request.arrayBuffer();
   let upstream: Response;
   try {
-    upstream = await fetch(new URL(`/api/v1/${path.map(encodeURIComponent).join("/")}`, base), {
+    upstream = await fetch(new URL(`/api/v1/${route.split("/").map(encodeURIComponent).join("/")}`, base), {
       method: request.method,
       headers: {
         "content-type": "application/json",
