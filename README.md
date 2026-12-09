@@ -1,27 +1,18 @@
-# EQUA Frontend
+# EQUA frontend
 
-Private web application for EQUA Personal OS.
-
-## Stack
-- Next.js App Router
-- React + TypeScript
-- Tailwind CSS 4
+React, Vite and TypeScript client for EQUA Personal OS. It reuses the existing authentication, layout, UI kit and administration screens while providing personal goals, projects, tasks, habits, calendar, ideas, time tracking and analytics.
 
 ## Local development
-```powershell
-npm install
-npm run dev
-```
 
-Open http://localhost:3000.
+1. Install Node.js 20+ and pnpm 9+.
+2. Copy `.env.example` to `.env` and set `VITE_EQUA_LOCAL_API_URL` to the local EQUA backend origin.
+3. Run `pnpm install --frozen-lockfile`.
+4. Run `pnpm dev`.
 
-## Product scope
-EQUA is a private long-term personal workspace for goals, tasks, projects, habits, ideas, education, knowledge, calendar and analytics. RU/EN interface is required.
+Vite proxies `/api/backend` to the local backend. In Vercel, the rewrite in `vercel.json` must point to the new EQUA Railway service before deployment. Do not expose backend secrets through `VITE_*` variables.
 
-## Deployment architecture
-Browser → Vercel Next.js BFF → Railway API → Railway PostgreSQL.
+## Checks
 
-The browser must never receive database credentials or backend-only secrets. Configure server-side API access with environment variables.
-
-## Design constraint
-The dashboard is a structural first pass based on the agreed reference characteristics (dark sidebar, light workspace, search/actions header, rounded metric and analytics cards). The original reference image must be used for pixel-level comparison before claiming exact visual parity.
+- `npm run build`
+- `npm run lint`
+- `npm run test`

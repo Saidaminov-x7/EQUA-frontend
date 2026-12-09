@@ -1,0 +1,5 @@
+import { Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Card } from '../components/ui';
+import Layout from '../components/Layout';
+export default function AIInsightsPage() { return <Layout title="AI Insights"><div className="mx-auto max-w-3xl"><Card padding="lg" className="rounded-[26px] border-0 bg-gradient-to-br from-[#8065f2] to-[#5140a9] text-white shadow-card"><span className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1 text-xs"><Sparkles size={14} />AI Insights</span><h1 className="mt-6 text-3xl font-semibold">Make room for focused work</h1><p className="mt-3 rounded-2xl bg-white p-5 text-base leading-relaxed text-[#171717]">A steady plan can help you make progress. <strong>Choose one important task</strong> and reserve a clear block of time for it.</p><Link to="/tasks" className="mt-6 block rounded-full bg-[#171717] px-5 py-3 text-center font-semibold">Ignore</Link><Link to="/calendar" className="mt-3 block rounded-full bg-white px-5 py-3 text-center font-semibold text-black">Reschedule</Link></Card></div></Layout>; }

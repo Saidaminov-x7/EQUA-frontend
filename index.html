@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/brand/equa-symbol.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f10" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="google" content="notranslate" />
+    <title>EQUA | Personal OS</title>
+    <style>
+      /* Reveal the theme-specific vector mark with the rain drop animation. */
+
+      @keyframes equa-mark-finish{to{opacity:1}}
+      #static-loader-logo{color:#000000}
+      html.dark #static-loader-logo{color:#FFFFFF}
+      @media(prefers-reduced-motion:reduce){#static-loader-logo{animation:none}}
+    </style>
+    <!-- Предотвращение мигания не той темы при загрузке страницы (Anti-FOUC) -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('equa-theme');
+          var isDark =
+            theme === 'dark' ||
+            (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+  </head>
+  <body>
+    <!-- Статический лоадер — отображается до инициализации React бандла, скрывается автоматически -->
+    <div id="static-loader" style="
+      position:fixed;inset:0;z-index:99999;
+      display:flex;align-items:center;justify-content:center;
+      pointer-events:auto;
+
+      background-color:var(--sl-bg);
+      transition:opacity 0.25s ease;
+    ">
+      <div class="static-loader-content">
+        <img id="static-loader-logo" src="/brand/equa-mark.svg" width="96" height="96" alt="EQUA">
+        <div class="static-loader-spinner" aria-hidden="true"></div>
+        <p class="static-loader-caption" role="status">Загружаем панель управления…</p>
+      </div>
+    </div>
+    <style>
+      @keyframes sl-spin{to{transform:rotate(360deg)}}
+      .static-loader-content{display:flex;flex-direction:column;align-items:center;text-align:center}#static-loader-logo{display:block;width:96px;height:96px;object-fit:contain;filter:brightness(0)}.dark #static-loader-logo{filter:brightness(0) invert(1)}html:has(#static-loader),body:has(#static-loader){overflow:hidden}.static-loader-spinner{margin-top:20px;width:28px;height:28px;border-radius:50%;border:2px solid rgb(255 255 255 / .72);border-top-color:#fff;filter:drop-shadow(0 0 1px rgb(0 0 0 / .7));animation:sl-spin .7s linear infinite}.static-loader-caption{height:14px;margin:12px 0 0;font:500 12px/14px system-ui}
+      @media (min-width:1024px){#static-loader-logo{width:144px;height:144px}}
+      @media(prefers-reduced-motion:reduce){.static-loader-spinner{animation:none}}
+      .dark #static-loader{--sl-bg:#111315;--sl-border:#30353c;color:#f2f3f3}
+      #static-loader{--sl-bg:#ffffff;--sl-border:#e5e3df;color:#202124}
+    </style>
+    <script>
+      // Keep the startup overlay until the app is mounted; do not depend on logo animation.
+      (function(){
+        var el=document.getElementById('static-loader');
+        if(!el)return;
+        var started=performance.now();
+        var observer=null;
+        function hide(){
+          if(observer)observer.disconnect();
+          el.style.opacity='0';
+          setTimeout(function(){el.remove()},220);
+        }
+        function watchRoot(){
+          var root=document.getElementById('root');
+          if(!root)return;
+          var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          function maybeHide(){if(root.childElementCount>0 && (reduced || performance.now()-started>=280))hide();}
+          observer=new MutationObserver(maybeHide);
+          observer.observe(root,{childList:true,subtree:true});
+          maybeHide();
+          setTimeout(hide,8000);
+        }
+        if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchRoot,{once:true});
+        else watchRoot();
+      })();
+    </script>
+    <div id="root" translate="no" class="notranslate"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

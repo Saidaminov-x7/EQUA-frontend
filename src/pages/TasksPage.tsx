@@ -1,0 +1,3 @@
+import PersonalEntityPage, { type EntityConfig } from '../components/PersonalEntityPage';
+const config: EntityConfig = { resource: 'tasks', title: 'Tasks', primary: 'title', fields: [{ name: 'title', label: 'Task', required: true }, { name: 'description', label: 'Description', kind: 'textarea' }, { name: 'status', label: 'Status', kind: 'select', options: ['TODO', 'IN_PROGRESS', 'DONE'] }, { name: 'priority', label: 'Priority', kind: 'select', options: ['LOW', 'MEDIUM', 'HIGH'] }, { name: 'dueDate', label: 'Due date', kind: 'date' }, { name: 'goalId', label: 'Goal ID' }, { name: 'projectId', label: 'Project ID' }] };
+export default function TasksPage() { return <PersonalEntityPage config={config} />; }

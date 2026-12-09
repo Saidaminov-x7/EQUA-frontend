@@ -1,0 +1,3 @@
+import PersonalEntityPage, { type EntityConfig } from '../components/PersonalEntityPage';
+const config: EntityConfig = { resource: 'goals', title: 'Goals', primary: 'title', fields: [{ name: 'title', label: 'Goal', required: true }, { name: 'description', label: 'Description', kind: 'textarea' }, { name: 'status', label: 'Status', kind: 'select', options: ['ACTIVE', 'COMPLETED', 'PAUSED'] }, { name: 'targetDate', label: 'Target date', kind: 'date' }, { name: 'progress', label: 'Progress (%)', kind: 'number' }] };
+export default function GoalsPage() { return <PersonalEntityPage config={config} />; }

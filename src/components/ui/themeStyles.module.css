@@ -1,0 +1,11 @@
+.fontTheme {
+  font-family: var(--font-family, Calibri, system-ui, sans-serif) !important;
+}
+
+.disabledButton:disabled {
+  opacity: 0.72 !important;
+}
+
+:global(.equa-admin-shell) button.disabledButton:disabled:not([role='switch']) {
+  opacity: 0.72 !important;
+}

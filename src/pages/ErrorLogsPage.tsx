@@ -1,0 +1,327 @@
+import { PageFrame } from '../components/ui/PageFrame';
+import { Card as SurfaceCard } from '../components/ui/Card';
+// src/pages/ErrorLogsPage.tsx
+import React, { useState } from 'react';
+import { Button } from '../components/ui/Button';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import Layout from '../components/Layout';
+import { Modal } from '../components/ui/Modal';
+import { Tabs } from '../components/ui/Tabs';
+import { getErrorReportsApi, resolveErrorReportApi, type ClientErrorReportItem } from '../lib/errorReportsApi';
+import Badge from '../components/Badge/Badge';
+import { Select } from '../components/ui/Select';
+import { EmptyState } from '../components/ui/EmptyState';
+import { FilterPanel } from '../components/ui/FilterPanel';
+import { fieldLabelClass } from '../components/ui/fieldStyles';
+import { AlertTriangle, CheckCircle, Clock, Globe, Laptop, Terminal } from 'lucide-react';
+import { format } from 'date-fns';
+import { ru, enUS } from 'date-fns/locale';
+
+const ErrorLogsPage: React.FC = () => {
+  const queryClient = useQueryClient();
+  const { t, i18n } = useTranslation();
+  const [page, setPage] = useState(1);
+  const [severity, setSeverity] = useState<'error' | 'warning' | 'info' | undefined>(undefined);
+  const [resolvedFilter, setResolvedFilter] = useState<'all' | 'unresolved' | 'resolved'>('unresolved');
+  const [selectedError, setSelectedError] = useState<ClientErrorReportItem | null>(null);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ['admin', 'error-reports', page, severity, resolvedFilter],
+    queryFn: () =>
+      getErrorReportsApi({
+        page,
+        limit: 20,
+        severity,
+        resolved: resolvedFilter === 'resolved' ? true : resolvedFilter === 'unresolved' ? false : undefined,
+      }),
+  });
+
+  const resolveMutation = useMutation({
+    mutationFn: (id: string) => resolveErrorReportApi(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin', 'error-reports'] });
+      if (selectedError) {
+        setSelectedError((prev) => (prev ? { ...prev, resolved: true } : null));
+      }
+    },
+  });
+
+  const currentLocale = i18n.language === 'en' ? enUS : ru;
+
+  return (
+    <Layout title={t('system.errorLogsTitle', 'Ошибки фронтенда')}>
+      <PageFrame className="pb-12">
+        {/* Фильтры */}
+        <FilterPanel>
+          <div className="flex w-full flex-wrap items-end justify-between gap-3">
+            <div className="flex min-w-0 flex-wrap items-end justify-start gap-3">
+              <div className="w-fit space-y-1.5">
+                <div className={fieldLabelClass}>{t('system.resolutionFilter', 'Фильтр по статусу решения')}</div>
+                <div role="group" aria-label={t('system.resolutionFilter', 'Фильтр по статусу решения')}>
+                  <Tabs
+                    tabs={[
+                      { id: 'unresolved', label: t('common.pending', 'Нерешённые') },
+                      { id: 'resolved', label: t('reports.resolved', 'Решённые') },
+                      { id: 'all', label: t('common.all', 'Все') },
+                    ]}
+                    activeTab={resolvedFilter}
+                    onChange={(value) => { setResolvedFilter(value); setPage(1); }}
+                    variant="segmented"
+                    size="sm"
+                  />
+                </div>
+              </div>
+
+              <div className="w-56">
+                <Select
+                  label={t('system.severityFilter', 'Фильтр по уровню')}
+                  value={severity || ''}
+                  onChange={(val) => {
+                    setSeverity((val as any) || undefined);
+                    setPage(1);
+                  }}
+                  options={[
+                    { value: '', label: t('system.allSeverities', 'Все уровни (Severity)') },
+                    { value: 'error', label: 'Error' },
+                    { value: 'warning', label: 'Warning' },
+                    { value: 'info', label: 'Info' },
+                  ]}
+                  className="h-11 text-xs"
+                />
+              </div>
+            </div>
+            <div className="self-start shrink-0 text-right text-xs text-muted">
+              {t('common.total', { count: data?.meta?.total ?? 0, defaultValue: `Всего: ${data?.meta?.total ?? 0}` })}
+            </div>
+          </div>
+        </FilterPanel>
+
+        {/* Список ошибок */}
+        {isLoading ? (
+          <SurfaceCard role="status" className="p-8 text-center text-muted">{t('common.loading', 'Загрузка ошибок...')}</SurfaceCard>
+        ) : !data?.items || data.items.length === 0 ? (
+          <EmptyState
+            icon={<CheckCircle size={32} className="text-emerald-500" />}
+            title={t('common.noData', 'Ошибок не обнаружено')}
+          />
+        ) : (
+          <SurfaceCard className="overflow-hidden p-0">
+            <div className="divide-y divide-app">
+              {data.items.map((err) => (
+                <div
+                  key={err.id}
+                  onClick={() => setSelectedError(err)}
+                  className={`p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/5 transition-colors ${
+                    err.resolved ? 'opacity-60' : ''
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3 flex-1 min-w-0">
+                      <div className="flex-shrink-0 mt-0.5">
+                        <AlertTriangle
+                          size={18}
+                          className={
+                            err.severity === 'error'
+                              ? 'text-rose-500'
+                              : err.severity === 'warning'
+                              ? 'text-amber-500'
+                              : 'text-blue-500'
+                          }
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Badge
+                            variant={
+                              err.severity === 'error'
+                                ? 'danger'
+                                : err.severity === 'warning'
+                                ? 'warning'
+                                : 'info'
+                            }
+                            className="text-xs font-mono"
+                          >
+                            {err.severity.toUpperCase()}
+                          </Badge>
+                          {err.resolved && (
+                            <Badge variant="success" className="text-xs">
+                              {t('reports.resolved', 'Решено')}
+                            </Badge>
+                          )}
+                          <span className="font-semibold text-app truncate text-sm">
+                            {err.message}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-4 text-xs text-muted mt-1">
+                          <div className="flex items-center gap-1">
+                            <Globe size={13} />
+                            <span className="truncate max-w-xs">{err.url}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Clock size={13} />
+                            <span>
+                              {format(new Date(err.createdAt), 'd MMM yyyy, HH:mm:ss', { locale: currentLocale })}
+                            </span>
+                          </div>
+                          {err.ip && <span className="font-mono">{err.ip}</span>}
+                        </div>
+                      </div>
+                    </div>
+
+                    {!err.resolved && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          resolveMutation.mutate(err.id);
+                        }}
+                        disabled={resolveMutation.isPending}
+                        loading={resolveMutation.isPending && resolveMutation.variables === err.id}
+                        loadingLabel={t('common.saving')}
+                        className="btn-ghost text-xs py-1 px-2.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 cursor-pointer"
+                      >
+                        {t('reports.resolved', 'Решено')}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </SurfaceCard>
+        )}
+
+        {/* Пагинация */}
+        {data?.meta && data.meta.totalPages > 1 && (
+          <div className="flex items-center justify-between text-sm text-muted">
+            <div>
+              {t('common.page', 'Страница')} {data.meta.page} {t('common.of', 'из')} {data.meta.totalPages}
+            </div>
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => p - 1)}
+                className="btn-ghost py-1 px-3 disabled:opacity-40"
+              >
+                {t('common.back', 'Назад')}
+              </Button>
+              <Button
+                type="button"
+                disabled={page >= data.meta.totalPages}
+                onClick={() => setPage((p) => p + 1)}
+                className="btn-ghost py-1 px-3 disabled:opacity-40"
+              >
+                {t('common.next', 'Вперёд')}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* Модальное окно деталей ошибки */}
+        {selectedError && (
+          <Modal
+            isOpen={Boolean(selectedError)}
+            onClose={() => setSelectedError(null)}
+            title={t('auditLog.details', 'Детали ошибки')}
+            subtitle={selectedError.url}
+            size="lg"
+            fullscreenOnMobile
+            closeLabel={t('common.close', 'Закрыть')}
+            headerContent={
+              <Badge
+                variant={
+                  selectedError.severity === 'error'
+                    ? 'danger'
+                    : selectedError.severity === 'warning'
+                    ? 'warning'
+                    : 'info'
+                }
+                className="text-xs font-mono"
+              >
+                {selectedError.severity.toUpperCase()}
+              </Badge>
+            }
+            footer={
+              <>
+                {!selectedError.resolved ? (
+                  <Button
+                    type="button"
+                    onClick={() => resolveMutation.mutate(selectedError.id)}
+                    disabled={resolveMutation.isPending}
+                    loading={resolveMutation.isPending && resolveMutation.variables === selectedError.id}
+                    loadingLabel={t('common.saving')}
+                    className="btn-primary text-xs py-2 px-4 cursor-pointer"
+                  >
+                    {t('system.markAsResolved', 'Пометить как решённую')}
+                  </Button>
+                ) : (
+                  <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+                    <CheckCircle size={14} /> {t('system.errorResolved', 'Ошибка помечена как решённая')}
+                  </span>
+                )}
+                <Button
+                  type="button"
+                  onClick={() => setSelectedError(null)}
+                  className="btn-ghost text-xs py-2 px-4 cursor-pointer"
+                >
+                  {t('common.cancel', 'Закрыть')}
+                </Button>
+              </>
+            }
+          >
+              <div className="space-y-4 text-sm">
+                <div>
+                  <div className="text-xs text-muted mb-1 font-medium">{t('system.errorMessage', 'Сообщение')}:</div>
+                  <div className="font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/20 p-3 rounded-xl border border-rose-200 dark:border-rose-900/30 break-words">
+                    {selectedError.message}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3 border border-app rounded-xl bg-app">
+                    <div className="text-muted mb-1 flex items-center gap-1">
+                      <Globe size={13} /> URL
+                    </div>
+                    <div className="font-mono break-all text-app">{selectedError.url}</div>
+                  </div>
+                  <div className="p-3 border border-app rounded-xl bg-app">
+                    <div className="text-muted mb-1 flex items-center gap-1">
+                      <Clock size={13} /> {t('common.date', 'Время')}
+                    </div>
+                    <div className="text-app">
+                      {format(new Date(selectedError.createdAt), 'd MMMM yyyy, HH:mm:ss', { locale: currentLocale })}
+                    </div>
+                  </div>
+                </div>
+
+                {selectedError.userAgent && (
+                  <div className="p-3 border border-app rounded-xl bg-app text-xs">
+                    <div className="text-muted mb-1 flex items-center gap-1">
+                      <Laptop size={13} /> User Agent
+                    </div>
+                    <div className="text-app font-mono break-all">{selectedError.userAgent}</div>
+                  </div>
+                )}
+
+                {selectedError.stack && (
+                  <div>
+                    <div className="text-xs text-muted mb-1 font-medium flex items-center gap-1">
+                      <Terminal size={13} /> Stack Trace:
+                    </div>
+                    <pre className="p-3 bg-stone-950 text-rose-300 rounded-xl text-xs font-mono overflow-x-auto whitespace-pre-wrap border border-app">
+                      {selectedError.stack}
+                    </pre>
+                  </div>
+                )}
+              </div>
+          </Modal>
+        )}
+      </PageFrame>
+    </Layout>
+  );
+};
+
+export default ErrorLogsPage;
