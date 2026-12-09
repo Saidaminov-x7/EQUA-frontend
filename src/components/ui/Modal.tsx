@@ -94,11 +94,11 @@ export function Modal({
   };
 
   const panelClass = presentation === 'page'
-    ? 'admin-page-presentation w-full max-w-none overflow-visible rounded-none border-0 shadow-none'
+    ? 'admin-page-presentation w-full max-w-none overflow-visible rounded-[var(--radius-card)] border-0 shadow-none'
     : `relative z-10 shadow-2xl border border-app ${
       fullscreenOnMobile
-        ? `h-[100dvh] max-h-[100dvh] rounded-none border-x-0 border-y-0 sm:h-auto sm:max-h-[90vh] sm:rounded-none sm:border ${sizeClasses[size]}`
-        : `max-h-[90vh] rounded-none ${sizeClasses[size]}`
+        ? `h-[100dvh] max-h-[100dvh] rounded-[var(--radius-input)] border-x-0 border-y-0 sm:h-auto sm:max-h-[90vh] sm:rounded-[var(--radius-input)] sm:border ${sizeClasses[size]}`
+        : `max-h-[90vh] rounded-[var(--radius-card)] ${sizeClasses[size]}`
     }`;
   const content = (
     <AnimatePresence>
@@ -161,7 +161,7 @@ export function Modal({
               <Button size="icon" variant="ghost"
                 type="button"
                 onClick={onClose}
-                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-transparent text-muted hover:border-app hover:bg-surface-soft hover:text-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer transition-colors ${
+                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-input)] border border-transparent text-muted hover:border-app hover:bg-surface-soft hover:text-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer transition-colors ${
                   headerContent ? 'col-start-2 row-start-1 sm:col-start-3 sm:justify-self-end' : 'col-start-2 row-start-1'
                 }`}
                 aria-label={closeLabel}

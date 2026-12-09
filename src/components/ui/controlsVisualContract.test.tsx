@@ -57,7 +57,7 @@ describe('shared admin control visual and semantic contract', () => {
     expect(button).toContain('bg-[var(--color-action-bg)]');
     expect(button).toContain('text-[var(--color-on-action)]');
     expect(button).toContain('focus-visible:ring-2');
-    expect(checkbox).toContain('rounded-none');
+    expect(checkbox).toContain('rounded-[var(--radius-input)]');
     expect(checkbox).toContain('h-11 w-8');
     expect(checkbox).toContain('items-center gap-2.5');
     expect(checkbox).toContain('h-[18px] w-[18px]');
@@ -88,7 +88,7 @@ describe('shared admin control visual and semantic contract', () => {
     expect(markup).toContain('aria-label="Status: Clear selected value"');
     expect(markup).toContain('title="Clear selected value"');
     expect(markup).not.toContain('role="button"');
-    expect(markup).toContain('rounded-none');
+    expect(markup).toContain('rounded-[var(--radius-input)]');
   });
 
   it('renders a localized clear button for populated search inputs', () => {
@@ -103,7 +103,7 @@ describe('shared admin control visual and semantic contract', () => {
     expect(markup).toContain('aria-label="Clear field"');
     expect(markup).toContain('title="Clear field"');
     expect(markup).toContain('type="search"');
-    expect(markup).toContain('rounded-none');
+    expect(markup).toContain('rounded-[var(--radius-input)]');
   });
 
   it.each([15, 24])('shows the selected page size %s when it is outside the standard options', (pageSize) => {

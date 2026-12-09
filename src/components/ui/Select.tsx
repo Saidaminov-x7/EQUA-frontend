@@ -257,7 +257,7 @@ export const Select: React.FC<SelectProps> = ({
             setIsOpen(false);
             triggerRef.current?.focus();
           }}
-          className="absolute right-10 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-none bg-surface text-muted transition-colors hover:bg-[var(--color-surface-soft)] hover:text-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+          className="absolute right-10 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-input)] bg-surface text-muted transition-colors hover:bg-[var(--color-surface-soft)] hover:text-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
         >
           <X size={14} aria-hidden="true" />
         </Button>
@@ -290,7 +290,7 @@ export const Select: React.FC<SelectProps> = ({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t('select.searchPlaceholder')}
-                  className="w-full h-11 pl-8 pr-11 text-xs rounded-none bg-gray-50 dark:bg-white/5 border border-app text-app outline-none focus:border-primary-500"
+                  className="w-full h-11 pl-8 pr-11 text-xs rounded-[var(--radius-input)] bg-gray-50 dark:bg-white/5 border border-app text-app outline-none focus:border-primary-500"
                 />
                 {search && (
                   <Button size="icon" variant="ghost"
@@ -301,7 +301,7 @@ export const Select: React.FC<SelectProps> = ({
                       setSearch('');
                       requestAnimationFrame(() => searchInputRef.current?.focus());
                     }}
-                    className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-none text-muted transition-colors hover:bg-[var(--color-surface-soft)] hover:text-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
+                    className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[var(--radius-input)] text-muted transition-colors hover:bg-[var(--color-surface-soft)] hover:text-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500"
                   >
                     <X size={14} aria-hidden="true" />
                   </Button>
@@ -331,7 +331,7 @@ export const Select: React.FC<SelectProps> = ({
                     aria-selected={isSelected}
                     data-select-option
                     className={clsx(
-                      'min-h-11 w-full flex items-center justify-between px-3 py-2 text-xs rounded-none text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500',
+                      'min-h-11 w-full flex items-center justify-between px-3 py-2 text-xs rounded-[var(--radius-input)] text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500',
                       isSelected
                         ? 'bg-[var(--color-surface-soft)] text-app font-semibold'
                         : 'text-app hover:bg-[var(--color-surface-soft)]',

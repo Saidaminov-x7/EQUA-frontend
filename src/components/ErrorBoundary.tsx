@@ -49,8 +49,8 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="flex flex-col items-center justify-center min-h-screen p-6 bg-app text-center select-none">
-          <div className="flex flex-col items-center justify-center max-w-md w-full p-5 rounded-none border border-app bg-surface/80 shadow-sm">
-            <div className="flex h-14 w-14 items-center justify-center rounded-none bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 mb-4 shadow-xs">
+          <div className="flex flex-col items-center justify-center max-w-md w-full p-5 rounded-[var(--radius-card)] border border-app bg-surface/80 shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[var(--radius-input)] bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 mb-4 shadow-xs">
               <AlertTriangle size={28} strokeWidth={1.75} />
             </div>
             <h1 className="text-xl font-bold text-app mb-2">Не удалось открыть раздел</h1>
@@ -63,7 +63,7 @@ export class ErrorBoundary extends Component<Props, State> {
               size="md"
               onClick={() => window.location.reload()}
               icon={<RefreshCw size={16} />}
-              className="!rounded-none"
+              className="!rounded-[var(--radius-pill)]"
             >
               Перезагрузить страницу
             </Button>

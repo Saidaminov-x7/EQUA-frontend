@@ -37,7 +37,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             <div
               className={twMerge(
                 clsx(
-                  'h-[18px] w-[18px] rounded-none border transition-all duration-150 flex items-center justify-center',
+                  'h-[18px] w-[18px] rounded-[var(--radius-input)] border transition-all duration-150 flex items-center justify-center',
                   'bg-surface border-app',
                   'peer-checked:bg-[var(--color-primary)] peer-checked:border-[var(--color-primary)] text-[var(--color-on-primary)]',
                   'peer-checked:[&>svg]:opacity-100',

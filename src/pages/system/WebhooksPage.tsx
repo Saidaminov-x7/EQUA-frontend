@@ -155,7 +155,7 @@ const WebhooksPage: React.FC = () => {
                             disabled={testingId !== null}
                             loading={testingId === w.id}
                             loadingLabel={t('system.webhookSending', 'Отправляем…')}
-                            className="px-2.5 py-1 rounded-none text-xs font-medium text-app hover:bg-[var(--color-surface-soft)] hover:text-app transition-colors cursor-pointer disabled:opacity-60"
+                            className="px-2.5 py-1 rounded-[var(--radius-input)] text-xs font-medium text-app hover:bg-[var(--color-surface-soft)] hover:text-app transition-colors cursor-pointer disabled:opacity-60"
                             title="Тестовая отправка пинга"
                           >
                             {testingId === w.id ? 'Отправка...' : 'Тест'}

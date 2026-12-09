@@ -15,9 +15,9 @@ describe('FileUpload', () => {
     expect(html).toContain('aria-label="Выбрать файлы для загрузки"');
   });
 
-  it('uses square surfaces and localized file-size labels', () => {
+  it('uses rounded surfaces and localized file-size labels', () => {
     const html = renderToStaticMarkup(createElement(FileUpload, { onUpload: vi.fn() }));
-    expect(html).toContain('rounded-none');
+    expect(html).toContain('rounded-[var(--radius-input)]');
     expect(html).not.toMatch(/rounded-(?:md|lg|xl|2xl|full)/);
     expect(html).toContain('media.fileSizeLimit');
   });

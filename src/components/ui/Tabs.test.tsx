@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Tabs } from './Tabs';
 
 describe('Tabs', () => {
-  it('exposes the selected tab state and keeps the shared pill controls square', () => {
+  it('exposes the selected tab state and keeps the shared pill controls rounded', () => {
     const onChange = vi.fn();
     const markup = renderToStaticMarkup(createElement(Tabs, {
       tabs: [
@@ -19,7 +19,7 @@ describe('Tabs', () => {
 
     expect(markup).toContain('aria-pressed="false"');
     expect(markup).toContain('aria-pressed="true"');
-    expect(markup).toContain('rounded-none');
+    expect(markup).toContain('rounded-[var(--radius-input)]');
     expect(markup).toContain('hover:bg-[var(--color-primary)]');
     expect(markup).toContain('hover:text-[var(--color-on-primary)]');
     expect(onChange).not.toHaveBeenCalled();

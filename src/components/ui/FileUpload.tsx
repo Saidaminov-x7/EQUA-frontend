@@ -121,7 +121,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
         }}
         onClick={() => { if (!busy) fileInputRef.current?.click(); }}
         className={clsx(
-          'flex flex-col items-center justify-center p-6 sm:p-8 rounded-none border-2 border-dashed transition-all cursor-pointer text-center',
+          'flex flex-col items-center justify-center p-6 sm:p-8 rounded-[var(--radius-card)] border-2 border-dashed transition-all cursor-pointer text-center',
           isDragOver
             ? 'border-primary-500 bg-primary-50/50 dark:bg-primary-950/20'
             : 'border-app bg-surface/60 hover:bg-surface hover:border-primary-400',
@@ -136,7 +136,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
           onChange={(e) => { handleFiles(e.target.files); e.currentTarget.value = ''; }}
           className="hidden"
         />
-        <div className="flex h-12 w-12 items-center justify-center rounded-none bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 mb-3 shadow-xs">
+        <div className="flex h-12 w-12 items-center justify-center rounded-[var(--radius-input)] bg-primary-50 dark:bg-primary-950/40 text-primary-600 dark:text-primary-400 mb-3 shadow-xs">
           <UploadCloud size={24} />
         </div>
         <p className="text-sm font-semibold text-app">
@@ -158,16 +158,16 @@ export const FileUpload: React.FC<FileUploadProps> = ({
             {selectedFiles.map((file, idx) => (
               <div
                 key={`${file.name}-${idx}`}
-                className="relative group rounded-none border border-app bg-surface p-2 flex flex-col items-center text-center overflow-hidden"
+                className="relative group rounded-[var(--radius-input)] border border-app bg-surface p-2 flex flex-col items-center text-center overflow-hidden"
               >
                 {previews[idx] ? (
                   <img
                     src={previews[idx]}
                     alt={file.name}
-                    className="h-20 w-full object-contain rounded-none mb-2 bg-surface-muted"
+                    className="h-20 w-full object-contain rounded-[var(--radius-input)] mb-2 bg-surface-muted"
                   />
                 ) : (
-                  <div className="h-20 w-full flex items-center justify-center bg-gray-100 dark:bg-white/5 rounded-none mb-2 text-muted">
+                  <div className="h-20 w-full flex items-center justify-center bg-gray-100 dark:bg-white/5 rounded-[var(--radius-input)] mb-2 text-muted">
                     <FileIcon size={24} />
                   </div>
                 )}
@@ -181,7 +181,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
                     e.stopPropagation();
                     handleRemove(idx);
                   }}
-                  className="absolute top-1.5 right-1.5 p-1 rounded-none bg-black/60 hover:bg-black text-white transition-colors"
+                  className="absolute top-1.5 right-1.5 p-1 rounded-[var(--radius-input)] bg-black/60 hover:bg-black text-white transition-colors"
                 >
                   <X size={12} />
                 </Button>

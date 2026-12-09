@@ -33,7 +33,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       )}
     >
       {icon === undefined ? (
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none text-muted">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-input)] text-muted">
           <Inbox size={28} strokeWidth={1.5} />
         </div>
       ) : icon}

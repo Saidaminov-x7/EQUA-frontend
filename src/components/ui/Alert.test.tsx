@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { Alert } from './Alert';
 
 describe('Alert', () => {
-  it('renders errors as urgent accessible alerts with square styling', () => {
+  it('renders errors as urgent accessible alerts with rounded styling', () => {
     const markup = renderToStaticMarkup(createElement(Alert, { variant: 'error' }, 'Something failed'));
 
     expect(markup).toContain('role="alert"');
     expect(markup).toContain('aria-live="assertive"');
     expect(markup).toContain('border-red-500/30');
-    expect(markup).toContain('rounded-none');
+    expect(markup).toContain('rounded-[var(--radius-input)]');
     expect(markup).toContain('Something failed');
   });
 

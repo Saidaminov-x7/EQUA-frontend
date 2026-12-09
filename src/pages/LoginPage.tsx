@@ -246,7 +246,7 @@ const LoginPage: React.FC = () => {
                   <span aria-hidden="true" className="text-sm font-semibold tracking-wide">{i18n.language?.startsWith('uz') ? 'UZ' : i18n.language?.startsWith('en') ? 'EN' : 'RU'}</span>
                 </span>
               )}
-              contentClassName="!w-[88px] min-w-0 rounded-none border border-app bg-surface p-0 shadow-xl"
+              contentClassName="!w-[88px] min-w-0 rounded-[var(--radius-input)] border border-app bg-surface p-0 shadow-xl"
               scrollable={false}
             >
               {LOGIN_LANGUAGES.map(({ code, label }) => {
@@ -263,7 +263,7 @@ const LoginPage: React.FC = () => {
                       void i18n.changeLanguage(code);
                       localStorage.setItem('i18nextLng', code);
                     }}
-                    className={`flex h-20 w-full items-center justify-center !gap-0 !rounded-none !px-0 text-2xl font-medium transition-colors ${
+                    className={`flex h-20 w-full items-center justify-center !gap-0 !rounded-[var(--radius-pill)] !px-0 text-2xl font-medium transition-colors ${
                       active ? 'bg-[var(--color-surface-soft)] text-app font-semibold' : 'text-app hover:bg-[var(--color-surface-soft)]'
                     }`}
                   >

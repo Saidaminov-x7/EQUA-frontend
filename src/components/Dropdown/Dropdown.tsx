@@ -150,7 +150,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
           id={panelId}
           role="menu"
           data-admin-drawer-portal={portal ? '' : undefined}
-          className={twMerge(`fixed z-50 w-48 ${scrollable ? 'overflow-y-auto overscroll-contain' : 'overflow-y-hidden'} rounded-none border border-app bg-surface shadow-xl animate-fade-in`, contentClassName)}
+          className={twMerge(`fixed z-50 w-48 ${scrollable ? 'overflow-y-auto overscroll-contain' : 'overflow-y-hidden'} rounded-[var(--radius-card)] border border-app bg-surface shadow-xl animate-fade-in`, contentClassName)}
           style={{
             top: position?.top ?? 0,
             left: position?.left ?? 0,

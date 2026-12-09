@@ -160,7 +160,7 @@ export const MediaLibraryPage: React.FC = () => {
         </div>
 
         {/* Toolbar: Bulk actions, view modes & select all */}
-        <Card padding="sm" className="!rounded-none flex flex-col items-start justify-between gap-4 shadow-xs sm:flex-row sm:items-center">
+        <Card padding="sm" className="!rounded-[var(--radius-card)] flex flex-col items-start justify-between gap-4 shadow-xs sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <Button
               variant="outline"
@@ -218,7 +218,7 @@ export const MediaLibraryPage: React.FC = () => {
         {isLoading ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i} className="aspect-square rounded-none bg-surface border border-app animate-pulse" />
+              <div key={i} className="aspect-square rounded-[var(--radius-input)] bg-surface border border-app animate-pulse" />
             ))}
           </div>
         ) : items.length === 0 ? (
@@ -238,7 +238,7 @@ export const MediaLibraryPage: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className={`group relative rounded-none border overflow-hidden bg-surface transition-all duration-150 shadow-xs hover:shadow-md ${
+                  className={`group relative rounded-[var(--radius-card)] border overflow-hidden bg-surface transition-all duration-150 shadow-xs hover:shadow-md ${
                     isSelected ? 'ring-2 ring-primary-500 border-primary-500' : 'border-app'
                   }`}
                 >
@@ -251,7 +251,7 @@ export const MediaLibraryPage: React.FC = () => {
                       e.stopPropagation();
                       handleToggleSelect(item.id);
                     }}
-                    className="absolute top-2 left-2 z-10 p-1 rounded-none bg-black/50 text-white backdrop-blur-xs hover:bg-black transition-colors"
+                    className="absolute top-2 left-2 z-10 p-1 rounded-[var(--radius-input)] bg-black/50 text-white backdrop-blur-xs hover:bg-black transition-colors"
                   >
                     {isSelected ? (
                       <CheckSquare size={14} className="text-white" />
@@ -284,7 +284,7 @@ export const MediaLibraryPage: React.FC = () => {
                           e.stopPropagation();
                           handleCopyUrl(item.url, item.id);
                         }}
-                        className="p-1 rounded-none hover:bg-gray-100 dark:hover:bg-white/10 text-muted hover:text-app transition-colors"
+                        className="p-1 rounded-[var(--radius-input)] hover:bg-gray-100 dark:hover:bg-white/10 text-muted hover:text-app transition-colors"
                         title={t('media.copyLink', 'Скопировать ссылку')}
                       >
                         {isCopied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
@@ -296,7 +296,7 @@ export const MediaLibraryPage: React.FC = () => {
                           e.stopPropagation();
                           setDeleteConfirmId(item.id);
                         }}
-                        className="p-1 rounded-none hover:bg-red-50 dark:hover:bg-red-950/40 text-red-500 transition-colors"
+                        className="p-1 rounded-[var(--radius-input)] hover:bg-red-50 dark:hover:bg-red-950/40 text-red-500 transition-colors"
                         title={t('common.delete', 'Удалить')}
                       >
                         <Trash2 size={12} />
@@ -309,7 +309,7 @@ export const MediaLibraryPage: React.FC = () => {
           </div>
         ) : (
           /* List View */
-          <Card padding="none" className="!rounded-none overflow-hidden divide-y divide-app">
+          <Card padding="none" className="!rounded-[var(--radius-card)] overflow-hidden divide-y divide-app">
             {items.map((item) => (
               <div
                 key={item.id}
@@ -333,7 +333,7 @@ export const MediaLibraryPage: React.FC = () => {
                   <img
                     src={item.url}
                     alt=""
-                    className="h-12 w-12 rounded-none object-cover border border-app shrink-0 cursor-pointer"
+                    className="h-12 w-12 rounded-[var(--radius-input)] object-cover border border-app shrink-0 cursor-pointer"
                     onClick={() => setSelectedImage(item)}
                   />
                   <div className="min-w-0">
@@ -362,7 +362,7 @@ export const MediaLibraryPage: React.FC = () => {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-2 rounded-none border border-app text-muted hover:text-app hover:bg-gray-100 dark:hover:bg-white/10"
+                    className="p-2 rounded-[var(--radius-input)] border border-app text-muted hover:text-app hover:bg-gray-100 dark:hover:bg-white/10"
                     title={t('media.openNewTab', 'Открыть в новой вкладке')}
                   >
                     <ExternalLink size={14} />
@@ -457,7 +457,7 @@ export const MediaLibraryPage: React.FC = () => {
                   alt=""
                   width={selectedImage.width && selectedImage.width > 0 ? selectedImage.width : 640}
                   height={selectedImage.height && selectedImage.height > 0 ? selectedImage.height : 480}
-                  className="max-h-72 max-w-full w-auto object-contain rounded-none shadow-md"
+                  className="max-h-72 max-w-full w-auto object-contain rounded-[var(--radius-input)] shadow-md"
                 />
               </Card>
 

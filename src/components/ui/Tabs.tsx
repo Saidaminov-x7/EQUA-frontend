@@ -74,7 +74,7 @@ export function Tabs<T extends string = string>({
               disabled={tab.disabled}
               onClick={() => !tab.disabled && onChange(tab.id)}
               className={clsx(
-                'flex items-center gap-1.5 font-medium rounded-none transition-all cursor-pointer outline-none',
+                'flex items-center gap-1.5 font-medium rounded-[var(--radius-input)] transition-all cursor-pointer outline-none',
                 isSm ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm',
                 isActive
                   ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-on-primary)] shadow-xs font-semibold'
@@ -96,7 +96,7 @@ export function Tabs<T extends string = string>({
   return (
     <div
       className={twMerge(
-        'inline-flex items-center gap-1 rounded-none border border-app bg-surface p-1',
+        'inline-flex items-center gap-1 rounded-[var(--radius-input)] border border-app bg-surface p-1',
         isSm && 'h-11 gap-0 p-0',
         className,
       )}
@@ -111,7 +111,7 @@ export function Tabs<T extends string = string>({
             disabled={tab.disabled}
             onClick={() => !tab.disabled && onChange(tab.id)}
             className={clsx(
-              'flex items-center justify-center gap-1.5 rounded-none transition-all cursor-pointer outline-none select-none font-medium',
+              'flex items-center justify-center gap-1.5 rounded-[var(--radius-input)] transition-all cursor-pointer outline-none select-none font-medium',
               isSm ? 'h-full px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-xs sm:text-sm',
               isActive
                 ? 'border border-[var(--color-action-bg)] bg-[var(--color-action-bg)] font-bold text-[var(--color-on-action)] shadow-xs'

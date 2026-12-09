@@ -13,7 +13,7 @@ export default function Header({ title, onToggleMobileMenu, isMobileMenuOpen = f
     const onKey = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'f') { event.preventDefault(); searchRef.current?.focus(); } };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   }, []);
-  return <header className="equa-topbar sticky top-0 z-30 flex min-h-[76px] w-full items-center gap-4 rounded-[20px] bg-[#242424] px-4 text-white shadow-card md:px-6">
+  return <header className="equa-topbar sticky top-0 z-30 flex min-h-[76px] w-full items-center gap-4 rounded-[var(--radius-card)] bg-[#242424] px-4 text-white shadow-card md:px-6">
     <div className="flex min-w-0 flex-1 items-center gap-3">
       {onToggleMobileMenu && <Button size="icon" variant="ghost" ref={mobileMenuTriggerRef} type="button" onClick={onToggleMobileMenu} aria-label={isMobileMenuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={isMobileMenuOpen} aria-controls="admin-mobile-navigation" className="rounded-full text-white lg:hidden">{isMobileMenuOpen ? <X size={19} /> : <Menu size={19} />}</Button>}
       <label className="equa-search hidden max-w-[410px] flex-1 items-center gap-3 rounded-full bg-[#151515] px-4 py-3 md:flex"><Search size={18} className="text-white/50"/><input ref={searchRef} type="search" placeholder="Search or type a command" aria-label="Search or type a command" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/45"/><kbd className="rounded-full bg-[#303030] px-2 py-1 text-xs text-white/60">⌘ F</kbd></label>

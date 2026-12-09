@@ -51,7 +51,7 @@ export default function PersonalEntityPage({ config }: { config: EntityConfig })
   return <Layout title={config.title}>
     <div className="mx-auto max-w-6xl space-y-6">
       <div><p className="text-sm text-muted">Your personal workspace</p><h1 className="mt-1 text-3xl font-semibold text-app">{config.title}</h1></div>
-      <Card padding="lg" className="rounded-[22px] border border-app shadow-card">
+      <Card padding="lg" className="rounded-[var(--radius-card)] border border-app shadow-card">
         <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-2 text-sm font-medium text-app"><span>{config.primary === 'name' ? 'Name' : 'Title'}</span><Input required value={values[config.primary] ?? ''} onChange={(event) => setValues({ ...values, [config.primary]: event.target.value })} placeholder={`Add ${config.title.toLowerCase()}`} /></label>
           {config.fields.filter(({ name }) => name !== config.primary).map((field) => <label key={field.name} className={`space-y-2 text-sm font-medium text-app ${field.kind === 'textarea' ? 'sm:col-span-2' : ''}`}><span>{field.label}</span>
@@ -63,12 +63,12 @@ export default function PersonalEntityPage({ config }: { config: EntityConfig })
         </form>
       </Card>
       {query.isLoading ? <Card padding="lg">Loading…</Card> : query.isError ? <Card padding="lg" role="alert">Could not load your items.</Card> : query.data?.length ? <div className="grid gap-4 md:grid-cols-2">
-        {query.data.map((item) => <Card key={item.id} padding="lg" className="rounded-[22px] border border-app shadow-card">
+        {query.data.map((item) => <Card key={item.id} padding="lg" className="rounded-[var(--radius-card)] border border-app shadow-card">
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h2 className="text-lg font-semibold text-app">{titleOf(item)}</h2><p className="mt-2 whitespace-pre-wrap text-sm text-muted">{String(item.description ?? item.content ?? '')}</p><div className="mt-3 flex flex-wrap gap-2">{config.fields.filter(({ name }) => name !== config.primary && item[name] != null && item[name] !== '').map(({ name }) => <span key={name} className="rounded-full bg-surface-soft px-3 py-1 text-xs text-muted">{name}: {String(item[name]).replaceAll('_', ' ')}</span>)}</div></div>
             <div className="flex shrink-0 gap-1"><Button type="button" variant="ghost" size="icon" aria-label="Edit" onClick={() => startEdit(item)}><Pencil size={16} /></Button><Button type="button" variant="ghost" size="icon" aria-label="Delete" disabled={remove.isPending} onClick={() => remove.mutate(item.id)}><Trash2 size={16} /></Button></div></div>
           {config.checkIns && <Button type="button" variant="outline" className="mt-4 rounded-full" disabled={checkIn.isPending} onClick={() => checkIn.mutate(item.id)}><Check size={16} />Check in today</Button>}
         </Card>)}
-      </div> : <Card padding="lg" className="rounded-[22px] text-center text-muted">Nothing here yet. Add your first item above.</Card>}
+      </div> : <Card padding="lg" className="rounded-[var(--radius-card)] text-center text-muted">Nothing here yet. Add your first item above.</Card>}
     </div>
   </Layout>;
 }

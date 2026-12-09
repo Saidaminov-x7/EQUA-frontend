@@ -44,7 +44,7 @@ export default function AdminPreferences() {
             matchTriggerWidth
             ariaLabel={`${labels.language}: ${languageCode.toUpperCase()}`}
             className="h-11 w-11 shrink-0"
-            contentClassName="!rounded-none !w-11 !min-w-11 border border-app bg-surface p-0 shadow-xl"
+            contentClassName="!rounded-[var(--radius-pill)] !w-11 !min-w-11 border border-app bg-surface p-0 shadow-xl"
             trigger={<span className="flex h-11 w-11 items-center justify-center border border-app bg-surface text-sm font-semibold text-app">{languageCode.toUpperCase()}</span>}
           >
             {languages.map(({ code, name }) => {
@@ -59,7 +59,7 @@ export default function AdminPreferences() {
                   aria-checked={active}
                   data-action-id={`admin.settings.language.${code}`}
                   onClick={() => changeLanguage(code)}
-                  className={`!h-11 !min-h-11 w-full !min-w-0 !rounded-none px-0 text-center text-sm ${active ? 'bg-[var(--color-action-bg)] font-semibold text-[var(--color-on-action)] hover:!bg-[var(--color-action-bg)] hover:!text-[var(--color-on-action)]' : 'text-app hover:!bg-[var(--color-surface-soft)] hover:!text-app'}`}
+                  className={`!h-11 !min-h-11 w-full !min-w-0 !rounded-[var(--radius-pill)] px-0 text-center text-sm ${active ? 'bg-[var(--color-action-bg)] font-semibold text-[var(--color-on-action)] hover:!bg-[var(--color-action-bg)] hover:!text-[var(--color-on-action)]' : 'text-app hover:!bg-[var(--color-surface-soft)] hover:!text-app'}`}
                 >
                   <span className="font-semibold">{code.toUpperCase()}</span>
                 </Button>

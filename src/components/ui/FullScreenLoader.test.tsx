@@ -53,11 +53,11 @@ describe('admin brand loader', () => {
     expect(css).not.toMatch(/scrollbar-thumb\s*\{[^}]*color-primary/s);
   });
 
-  it('renders a full-width square language menu without a scrollbar', () => {
+  it('renders a full-width rounded language menu without a scrollbar', () => {
     const loginPage = readFileSync('src/pages/LoginPage.tsx', 'utf8');
 
     expect(loginPage).toContain('inline-flex size-11 items-center justify-center border border-app bg-surface');
-    expect(loginPage).toContain('contentClassName="!w-[88px] min-w-0 rounded-none border border-app bg-surface p-0 shadow-xl"');
+    expect(loginPage).toContain('contentClassName="!w-[88px] min-w-0 rounded-[var(--radius-input)] border border-app bg-surface p-0 shadow-xl"');
     expect(loginPage).toMatch(/contentClassName="!w-\[88px\][^\n]+"\s+scrollable=\{false\}/);
     expect(loginPage).toContain('flex h-20 w-full items-center justify-center');
     expect(loginPage).not.toContain('matchTriggerWidth');

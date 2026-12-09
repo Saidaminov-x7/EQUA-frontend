@@ -38,14 +38,14 @@ describe('AdminPreferences', () => {
     ['ru', 'Настройки интерфейса', 'Язык интерфейса'],
     ['uz', 'Interfeys sozlamalari', 'Interfeys tili'],
     ['en', 'Interface preferences', 'Interface language'],
-  ])('renders translated preferences and square language options for %s', (language, title, languageLabel) => {
+  ])('renders translated preferences and rounded language options for %s', (language, title, languageLabel) => {
     mocks.language = language;
     const markup = renderToStaticMarkup(createElement(AdminPreferences));
 
     expect(markup).toContain(title);
     expect(markup).toContain(languageLabel);
     expect(markup).toContain('role="menuitemradio"');
-    expect(markup).toContain('data-dropdown-class="!rounded-none');
+    expect(markup).toContain('data-dropdown-class="!rounded-[var(--radius-pill)]');
     expect(markup).toContain('RU');
     expect(markup).toContain('UZ');
     expect(markup).toContain('EN');

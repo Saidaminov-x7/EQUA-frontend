@@ -42,7 +42,7 @@ export const Badge: React.FC<BadgeProps> = ({
     <span
       className={twMerge(
         clsx(
-          'inline-flex items-center gap-1.5 font-semibold rounded-none border transition-colors select-none',
+          'inline-flex items-center gap-1.5 font-semibold rounded-[var(--radius-input)] border transition-colors select-none',
           size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs',
           variantStyles,
         ),

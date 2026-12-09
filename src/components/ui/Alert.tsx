@@ -27,7 +27,7 @@ export function Alert({ variant = 'info', icon, className, children, ...props }:
       {...props}
       role={props.role ?? (isError ? 'alert' : 'status')}
       aria-live={props['aria-live'] ?? (isError ? 'assertive' : 'polite')}
-      className={twMerge(clsx('flex items-start gap-2 border p-3 text-sm rounded-none', styles.color, className))}
+      className={twMerge(clsx('flex items-start gap-2 border p-3 text-sm rounded-[var(--radius-input)]', styles.color, className))}
     >
       <span className="mt-0.5 shrink-0" aria-hidden="true">{icon ?? styles.icon}</span>
       <span className="min-w-0">{children}</span>
