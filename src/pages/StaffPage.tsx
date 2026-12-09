@@ -16,7 +16,7 @@ import i18n from '../i18n';
 const ROLE_OPTIONS = [
   { value: 'SUPER_ADMIN', label: 'Супер-администратор (Полный доступ)' },
   { value: 'ADMIN', label: 'Администратор (Управление страницами и каталогом)' },
-  { value: 'MODERATOR', label: 'Модератор (Проверка объявлений и пользователей)' },
+  { value: 'MODERATOR', label: 'Модератор (поддержка пользователей)' },
   { value: 'SUPPORT', label: 'Поддержка (Чат и ответы на запросы)' },
 ];
 

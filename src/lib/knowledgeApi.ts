@@ -3,8 +3,7 @@ import { api } from './axios';
 export type KnowledgeStatus = 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED' | 'ARCHIVED';
 
 export const KNOWLEDGE_CATEGORIES = [
-  'ABOUT', 'HOW_IT_WORKS', 'ORDERS', 'PAYMENT', 'DELIVERY', 'RETURNS',
-  'ACCOUNTS', 'CUSTOMER_SECURITY', 'CATALOG', 'FAQ', 'CONTACTS',
+  'GENERAL',
 ] as const;
 export type KnowledgeCategory = typeof KNOWLEDGE_CATEGORIES[number];
 export type KnowledgeLocale = 'ru' | 'uz' | 'en';

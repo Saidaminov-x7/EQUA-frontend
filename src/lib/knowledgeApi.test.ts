@@ -9,18 +9,15 @@ describe('knowledge API client', () => {
 
   it('passes supported filters and normalizes a paged response', async () => {
     vi.mocked(api.get).mockResolvedValue({ data: { items: [{ id: 'k1' }], total: 4, page: 2, limit: 20 } });
-    await expect(listKnowledgeArticles({ q: 'delivery', locale: 'uz', category: 'FAQ', status: 'DRAFT', page: 2, limit: 20 }))
+    await expect(listKnowledgeArticles({ q: 'focus', locale: 'uz', category: 'GENERAL', status: 'DRAFT', page: 2, limit: 20 }))
       .resolves.toEqual({ items: [{ id: 'k1' }], total: 4, page: 2, limit: 20 });
     expect(api.get).toHaveBeenCalledWith('/admin/ai-knowledge', {
-      params: { q: 'delivery', locale: 'uz', category: 'FAQ', status: 'DRAFT', page: 2, limit: 20 },
+      params: { q: 'focus', locale: 'uz', category: 'GENERAL', status: 'DRAFT', page: 2, limit: 20 },
     });
   });
 
   it('uses the backend category identifiers', () => {
-    expect(KNOWLEDGE_CATEGORIES).toEqual([
-      'ABOUT', 'HOW_IT_WORKS', 'ORDERS', 'PAYMENT', 'DELIVERY', 'RETURNS',
-      'ACCOUNTS', 'CUSTOMER_SECURITY', 'CATALOG', 'FAQ', 'CONTACTS',
-    ]);
+    expect(KNOWLEDGE_CATEGORIES).toEqual(['GENERAL']);
   });
 
   it('sends the revision guard for privileged transitions and version restore', async () => {

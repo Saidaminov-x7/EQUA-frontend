@@ -503,7 +503,7 @@ export const MediaLibraryPage: React.FC = () => {
             if (deleteConfirmId && !isBulkDeleting) deleteMutation.mutate(deleteConfirmId);
           }}
           title={t('media.deleteConfirmTitle', 'Удалить файл из библиотеки?')}
-          message={t('media.deleteConfirmMsg', 'Вы уверены, что хотите удалить этот файл? Если он используется в объявлениях или на страницах, ссылка перестанет работать.')}
+          message={t('media.deleteConfirmMsg', 'Удалить файл? Существующие ссылки на него перестанут работать.')}
           confirmLabel={deleteMutation.isPending || isBulkDeleting ? activityText.deleting : t('common.delete', 'Удалить')}
           variant="danger"
           loading={deleteMutation.isPending || isBulkDeleting}

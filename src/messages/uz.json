@@ -58,7 +58,10 @@
     "invalidVerificationCode": "Tasdiqlash kodi noto‘g‘ri yoki uning muddati tugagan.",
     "verificationError": "Kodni tekshirib bo‘lmadi. Qayta urinib ko‘ring.",
     "invalidTotpCode": "Kod noto‘g‘ri yoki so‘rovning amal qilish muddati tugagan.",
-    "resendError": "Kodni qayta yuborib bo‘lmadi."
+    "resendError": "Kodni qayta yuborib bo‘lmadi.",
+    "heroDescription": "Maqsadlar, loyihalar, vazifalar, odatlar va bilimlar yagona shaxsiy makonda.",
+    "goals": "Maqsadlar",
+    "tasks": "Vazifalar"
   },
   "security": {
     "title": "Hisob xavfsizligi",
@@ -141,7 +144,8 @@
     "telegramId": "Telegram ID",
     "telegramIdPlaceholder": "Masalan, 123456789",
     "telegramIdHint": "Foydalanuvchi nomini emas, raqamli Telegram foydalanuvchi ID sini kiriting.",
-    "telegramIdFormat": "5 dan 20 gacha raqam kiriting. Foydalanuvchi nomi qabul qilinmaydi."
+    "telegramIdFormat": "5 dan 20 gacha raqam kiriting. Foydalanuvchi nomi qabul qilinmaydi.",
+    "currentPassword": "Joriy parol"
   },
   "nav": {
     "dashboard": "Boshqaruv paneli",
@@ -231,7 +235,11 @@
     "nextPage": "Keyingi sahifa",
     "lastPage": "Oxirgi sahifa",
     "pageNumber": "{{page}}-sahifa",
-    "enterPassword": "Parolni kiriting"
+    "enterPassword": "Parolni kiriting",
+    "retry": "Qayta urinish",
+    "previous": "Oldingi",
+    "phone": "Telefon",
+    "resolved": "Hal qilindi"
   },
   "header": {
     "adminPanel": "EQUA Admin paneli",
@@ -286,7 +294,7 @@
     "block": "Bloklash",
     "unblock": "Blokdan chiqarish",
     "blockReasonLabel": "Bloklash sababi",
-    "blockReasonPlaceholder": "Spam, soxta e'lonlar, shubhali harakatlar...",
+    "blockReasonPlaceholder": "Shubhali faollik yoki hisob xavfsizligi sababi",
     "profile": "Foydalanuvchi profili",
     "userNotFound": "Foydalanuvchilar topilmadi",
     "backToList": "Ro'yxatga qaytish",
@@ -296,7 +304,7 @@
     "email": "Email",
     "phone": "Telefon",
     "role": "Rol",
-    "sortLabel": "Saralash tartibi",
+    "sortLabel": "Saralash",
     "registeredAt": "Ro'yxatdan o'tgan sana",
     "lastLogin": "Oxirgi kirish",
     "lastActive": "Oxirgi faollik",
@@ -416,7 +424,8 @@
     "allSeverities": "Barcha darajalar (Severity)",
     "errorMessage": "Xabar",
     "markAsResolved": "Hal qilingan deb belgilash",
-    "errorResolved": "Xatolik hal qilingan deb belgilandi"
+    "errorResolved": "Xatolik hal qilingan deb belgilandi",
+    "events": "Voqealar"
   },
   "settings": {
     "generalTitle": "Platformaning asosiy sozlamalari",
@@ -516,9 +525,10 @@
       "support": "Yordam xizmati"
     },
     "roleOptions": {
-      "admin": "Administrator (moderatsiya, foydalanuvchilar, CMS)",
+      "admin": "Administrator (foydalanuvchilar va sozlamalar)",
       "support": "Yordam xizmati (faqat ko‘rish)",
-      "superAdmin": "Super administrator (to‘liq kirish)"
+      "superAdmin": "Super administrator (to‘liq kirish)",
+      "moderator": "Moderator (foydalanuvchilarga yordam)"
     }
   },
   "auditLog": {
@@ -592,7 +602,7 @@
     "createdAt": "Yaratilgan sana",
     "fileId": "Fayl ID",
     "deleteConfirmTitle": "Kutubxonadan faylni o'chirishni xohlaysizmi?",
-    "deleteConfirmMsg": "Ushbu faylni o'chirishni xohlaysizmi? Agar u e'lonlar yoki sahifalarda ishlatilsa, havola ishlamay qoladi.",
+    "deleteConfirmMsg": "Fayl o‘chirilsinmi? Unga mavjud havolalar ishlamay qoladi.",
     "bulkDeleteTitle": "Tanlangan fayllarni o'chirishni xohlaysizmi?",
     "bulkDeleteMsg": "{{count}} ta faylni o'chirishni xohlaysizmi? Bu amalni qaytarib bo'lmaydi.",
     "deleteAll": "Barchasini o'chirish",
@@ -826,7 +836,7 @@
   },
   "knowledge": {
     "title": "AI bilimlar markazi",
-    "subtitle": "EQUA sayti uchun tasdiqlangan ochiq ma’lumotlarni boshqaring.",
+    "subtitle": "Shaxsiy makoningiz uchun bilimlarni saqlang va tartibga soling.",
     "editor": "Bilim maqolasi muharriri",
     "create": "Yangi maqola",
     "backToList": "Maqolalar ro‘yxatiga",
@@ -886,14 +896,7 @@
       "en": "Inglizcha"
     },
     "categories": {
-      "ABOUT": "EQUA haqida",
-      "HOW_IT_WORKS": "Qanday ishlaydi",
-      "PAYMENT": "To‘lov",
-      "RETURNS": "Qaytarish",
-      "ACCOUNTS": "Hisoblar",
-      "CUSTOMER_SECURITY": "Mijozlar xavfsizligi",
-      "FAQ": "Ko‘p so‘raladigan savollar",
-      "CONTACTS": "Aloqa"
+      "GENERAL": "Umumiy"
     }
   },
   "analyticsPage": {

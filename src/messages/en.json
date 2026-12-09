@@ -58,7 +58,10 @@
     "invalidVerificationCode": "The verification code is incorrect or has expired.",
     "verificationError": "Could not verify the code. Try again.",
     "invalidTotpCode": "The code is incorrect or the request has expired.",
-    "resendError": "Could not resend the code."
+    "resendError": "Could not resend the code.",
+    "heroDescription": "Goals, projects, tasks, habits and knowledge in one personal workspace.",
+    "goals": "Goals",
+    "tasks": "Tasks"
   },
   "security": {
     "title": "Account security",
@@ -141,7 +144,8 @@
     "telegramId": "Telegram ID",
     "telegramIdPlaceholder": "For example, 123456789",
     "telegramIdHint": "Use your numeric Telegram user ID, not your username.",
-    "telegramIdFormat": "Enter 5 to 20 digits. Usernames are not accepted."
+    "telegramIdFormat": "Enter 5 to 20 digits. Usernames are not accepted.",
+    "currentPassword": "Current password"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -230,7 +234,11 @@
     "nextPage": "Next page",
     "lastPage": "Last page",
     "pageNumber": "Page {{page}}",
-    "enterPassword": "Enter password"
+    "enterPassword": "Enter password",
+    "retry": "Retry",
+    "previous": "Previous",
+    "phone": "Phone",
+    "resolved": "Resolved"
   },
   "header": {
     "adminPanel": "EQUA Admin Panel",
@@ -353,7 +361,9 @@
     "unknownDevice": "Unknown device",
     "hiddenIp": "IP hidden",
     "endSession": "End session",
-    "userMissing": "User not found"
+    "userMissing": "User not found",
+    "sortLabel": "Sort",
+    "blockReasonPlaceholder": "Suspicious activity or account security reason"
   },
   "analytics": {
     "title": "Platform Analytics",
@@ -413,7 +423,8 @@
     "allSeverities": "All Severity Levels",
     "errorMessage": "Message",
     "markAsResolved": "Mark as resolved",
-    "errorResolved": "Error marked as resolved"
+    "errorResolved": "Error marked as resolved",
+    "events": "Events"
   },
   "settings": {
     "generalTitle": "General Platform Settings",
@@ -513,9 +524,10 @@
       "support": "Support"
     },
     "roleOptions": {
-      "admin": "Administrator (moderation, users, CMS)",
+      "admin": "Administrator (users and settings)",
       "support": "Support (read-only access)",
-      "superAdmin": "Super administrator (full access)"
+      "superAdmin": "Super administrator (full access)",
+      "moderator": "Moderator (user support)"
     }
   },
   "auditLog": {
@@ -600,7 +612,8 @@
     "other": "Other",
     "size": "Size",
     "uploaded": "Uploaded",
-    "linkCopied": "Link copied"
+    "linkCopied": "Link copied",
+    "deleteConfirmMsg": "Delete this file? Existing links to it will stop working."
   },
   "sidebar": {
     "section": {
@@ -820,7 +833,7 @@
   },
   "knowledge": {
     "title": "AI knowledge center",
-    "subtitle": "Manage verified public information for the EQUA website.",
+    "subtitle": "Capture and organize reusable knowledge for your personal workspace.",
     "editor": "Knowledge article editor",
     "create": "New article",
     "backToList": "Back to articles",
@@ -880,14 +893,7 @@
       "en": "English"
     },
     "categories": {
-      "ABOUT": "About EQUA",
-      "HOW_IT_WORKS": "How it works",
-      "PAYMENT": "Payment",
-      "RETURNS": "Returns",
-      "ACCOUNTS": "Accounts",
-      "CUSTOMER_SECURITY": "Customer security",
-      "FAQ": "Frequently asked questions",
-      "CONTACTS": "Contacts"
+      "GENERAL": "General"
     }
   },
   "analyticsPage": {

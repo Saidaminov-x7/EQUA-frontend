@@ -124,7 +124,7 @@ export default function KnowledgeCenterPage() {
 
   function startCreate() {
     setSelectedId(null); setCreating(true); setEditing(true); setHistoryPage(1); setFormError('');
-    setDraft({ category: 'ABOUT', locale: locale as KnowledgeLocale, title: '', slug: '', markdown: '' });
+    setDraft({ category: 'GENERAL', locale: locale as KnowledgeLocale, title: '', slug: '', markdown: '' });
   }
   function openArticle(item: KnowledgeArticle) {
     setSelectedId(item.id); setCreating(false); setEditing(false); setDraft(null); setHistoryPage(1); setFormError('');

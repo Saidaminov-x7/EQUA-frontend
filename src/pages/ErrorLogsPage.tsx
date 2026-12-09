@@ -62,7 +62,7 @@ const ErrorLogsPage: React.FC = () => {
                   <Tabs
                     tabs={[
                       { id: 'unresolved', label: t('common.pending', 'Нерешённые') },
-                      { id: 'resolved', label: t('reports.resolved', 'Решённые') },
+                      { id: 'resolved', label: t('common.resolved', 'Решённые') },
                       { id: 'all', label: t('common.all', 'Все') },
                     ]}
                     activeTab={resolvedFilter}
@@ -146,7 +146,7 @@ const ErrorLogsPage: React.FC = () => {
                           </Badge>
                           {err.resolved && (
                             <Badge variant="success" className="text-xs">
-                              {t('reports.resolved', 'Решено')}
+                              {t('common.resolved', 'Решено')}
                             </Badge>
                           )}
                           <span className="font-semibold text-app truncate text-sm">
@@ -183,7 +183,7 @@ const ErrorLogsPage: React.FC = () => {
                         loadingLabel={t('common.saving')}
                         className="btn-ghost text-xs py-1 px-2.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 cursor-pointer"
                       >
-                        {t('reports.resolved', 'Решено')}
+                        {t('common.resolved', 'Решено')}
                       </Button>
                     )}
                   </div>

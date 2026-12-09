@@ -289,7 +289,7 @@ const LoginPage: React.FC = () => {
             </p>
           </div>
           <div className="grid grid-cols-3 border-y border-app py-5 text-xs font-semibold uppercase tracking-wider text-muted">
-            <span>{t('login.catalog')}</span><span>{t('login.orders')}</span><span>{t('login.analytics')}</span>
+            <span>{t('login.goals')}</span><span>{t('login.tasks')}</span><span>{t('login.analytics')}</span>
           </div>
         </section>
 

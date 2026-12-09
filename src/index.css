@@ -51,13 +51,15 @@
   --color-error:       #b42318;
   --color-on-error:    #ffffff;
   --color-info:        #3f6688;
-  --radius:            0;
-  --radius-card:       0;
-  --radius-control:    0;
-  --radius-xs:         0;
-  --radius-sm:         0;
-  --radius-md:         0;
-  --radius-lg:         0;
+  --radius:            17px;
+  --radius-card:       17px;
+  --radius-pill:       999px;
+  --radius-input:      12px;
+  --radius-control:    var(--radius-pill);
+  --radius-xs:         8px;
+  --radius-sm:         12px;
+  --radius-md:         17px;
+  --radius-lg:         22px;
   --border-radius:     var(--radius-card);
   --font-family:       var(--font-inter), Arial, sans-serif;
   --font-size-display: clamp(2.5rem, 5vw, 4rem);
@@ -103,13 +105,6 @@
   --duration-ui:       180ms;
   --duration-enter:    220ms;
   --shadow-drawer:     -18px 0 48px rgb(0 0 0 / .38);
-  --radius:            17px;
-  --radius-card:       17px;
-  --radius-control:    999px;
-  --radius-xs:         8px;
-  --radius-sm:         12px;
-  --radius-md:         17px;
-  --radius-lg:         22px;
   --color-accent-violet: #8065f2;
   --color-accent-orange: #f47718;
 }
@@ -286,12 +281,12 @@ tbody tr:hover { background: color-mix(in srgb, var(--color-primary) 3%, var(--c
 .equa-admin-shell .rounded-md,
 .equa-admin-shell .rounded-sm { border-radius: var(--radius-sm) !important; }
 .equa-admin-shell :where(main, [role="main"]) :where(.rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-sm) {
-  border-radius: 0 !important;
+  border-radius: var(--radius-card) !important;
 }
 .equa-admin-shell :where(input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
   min-height: 44px;
   border-color: var(--color-border);
-  border-radius: 0;
+  border-radius: var(--radius-input);
   background-color: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-family);
@@ -316,12 +311,13 @@ tbody tr:hover { background: color-mix(in srgb, var(--color-primary) 3%, var(--c
   color: var(--color-text) !important;
 }
 .equa-admin-shell :where(button, [role="button"]) {
-  border-radius: 0 !important;
+  border-radius: var(--radius-control) !important;
   font-family: var(--font-family);
 }
 .equa-admin-shell :where(button, [role="button"], a[class*="btn-"], [role="combobox"], [role="option"], input:not([type="hidden"]):not([type="file"]):not([type="range"]), textarea, select) {
-  border-radius: 0 !important;
+  border-radius: var(--radius-control) !important;
 }
+.equa-admin-shell :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select, [role="combobox"]) { border-radius: var(--radius-input) !important; }
 .equa-admin-shell button[class*="h-8"] { min-height: 36px; }
 .equa-admin-shell button[class*="h-8"][class*="w-8"] { min-width: 36px; }
 .equa-admin-shell a[class*="btn-"] { min-height: 44px; font-family: var(--font-family); }
@@ -443,7 +439,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--color-primary) 3%, var(--c
 
   /* Кнопка primary */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-none font-semibold text-sm
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full font-semibold text-sm
            transition-[transform,background-color,box-shadow] duration-150 cursor-pointer border-0 active:scale-[.98];
     background-color: var(--color-primary);
     color: var(--color-on-primary);
@@ -452,7 +448,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--color-primary) 3%, var(--c
 
   /* Кнопка ghost */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-none font-semibold text-sm
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full font-semibold text-sm
            hover:bg-gray-100 dark:hover:bg-white/5
            transition-[transform,background-color,color] duration-150 cursor-pointer border-0 bg-transparent active:scale-[.98];
     color: var(--color-text);
@@ -623,7 +619,7 @@ button, [role="button"], summary { user-select: none; }
 }
 
 .admin-page-presentation :where(button, input, textarea, select, [role="combobox"], section, .card) {
-  border-radius: 0 !important;
+  border-radius: var(--radius-card) !important;
 }
 
 @media (max-width: 639px) {
@@ -1007,41 +1003,16 @@ button, [role="button"], summary { user-select: none; }
 }
 
 .equa-admin-shell .admin-page-frame :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="range"]), select, textarea) {
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: var(--radius-input);
 }
 
 .equa-admin-shell .admin-page-frame :where(button, [role="button"], a) {
   text-underline-offset: 3px;
 }
 
-.equa-admin-shell .admin-page-frame :where(.rounded-3xl, .rounded-2xl, .rounded-xl) {
-  border-radius: 0 !important;
-}
-
-.equa-admin-shell .admin-page-frame :where(.rounded-lg, .rounded-md, .rounded) {
-  border-radius: 0 !important;
-}
-
-/* Buttons and button-shaped links share the EQUA design tokens. */
-html body button,
-html body button[class],
-html body button[class][class*="rounded"],
-html body [role="button"],
-html body [role="button"][class][class*="rounded"],
-html body a.admin-drawer-link,
-html body a[class*="btn"],
-html body a[class*="button"],
-.equa-admin-shell a[class*="rounded"],
-.equa-admin-shell .admin-page-frame a[class*="rounded"],
-.equa-admin-shell .admin-page-frame button[class],
-.equa-admin-shell .admin-page-frame [role="button"][class] {
-  border-radius: 0 !important;
-}
-
-.equa-admin-shell .rounded-theme {
-  border-radius: 0 !important;
-}
+/* Shared EQUA controls keep their requested pill or card radius. */
+.equa-admin-shell :where(button, [role="button"], a[class*="rounded-full"]) { border-radius: var(--radius-pill); }
+.equa-admin-shell .rounded-theme { border-radius: var(--radius-card); }
 
 .admin-mobile-navigation {
   width: auto;
@@ -1269,9 +1240,17 @@ html body a[class*="button"],
 .equa-admin-shell .admin-drawer-link { border-radius: 12px; }
 .equa-admin-shell .admin-sidebar-section-title { letter-spacing: .15em; }
 .equa-admin-shell button { border-radius: var(--radius-control); }
-.equa-admin-shell :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { border-radius: 14px !important; }
-.equa-admin-shell :where([role="dialog"], [data-radix-dialog-content], .admin-modal) { border-radius: 22px !important; }
+.equa-admin-shell :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { border-radius: var(--radius-input) !important; }
+.equa-admin-shell :where([role="dialog"], [data-radix-dialog-content], .admin-modal) { border-radius: var(--radius-card) !important; }
 .equa-admin-shell .equa-topbar { border: 0; }
 .equa-round-control { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #383838; border-radius: 50%; background: #151515; color: #fff; font-size: 24px; line-height: 1; transition: background .18s ease; }
 .equa-round-control:hover { background: #303030; }
 .equa-overview .recharts-tooltip-wrapper { outline: none; }
+.dark .equa-admin-shell :where(.equa-topbar, .equa-overview) .bg-white { background-color: #fff !important; }
+.dark .equa-admin-shell .equa-overview .bg-white { color: #111 !important; }
+.dark .equa-admin-shell .equa-overview .bg-white :where(h1, h2, h3, strong, span) { color: #111; }
+.dark .equa-admin-shell .equa-overview .bg-white .bg-black { color: #fff !important; }
+.dark .equa-admin-shell .equa-overview .bg-white .bg-black :where(svg, span) { color: #fff !important; }
+.dark .equa-admin-shell .equa-topbar a.bg-white { color: #111 !important; }
+.equa-admin-shell .equa-overview .bg-gradient-to-br { background: linear-gradient(135deg, #8065f2, #5140a9) !important; }
+.equa-admin-shell .equa-overview .equa-round-control { border-radius: 50%; }
