@@ -1,17 +1,21 @@
-<!-- BEGIN:nextjs-agent-rules -->
+## Правило: работа только в рабочей директории репозитория
 
-## This is NOT the Next.js you know
+ЗАПРЕЩЕНО создавать копии этого репозитория в соседних папках для любых целей — тестирования, верификации, временных правок, отладки CI, сравнения "до/после" и т.п. Примеры того, что запрещено создавать:
+- папки вида {repo}_tmp, {repo}_ci_tmp, {repo}_verify_<hash>, {repo}_border_fix, {repo}_review, {repo}_backup и любые другие суффиксы/копии
+- клонирование этого же репозитория в другую директорию на диске
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+ВМЕСТО ЭТОГО:
+- Для экспериментов и промежуточных правок — используй git-ветку внутри ЭТОЙ ЖЕ рабочей директории (git checkout -b <branch-name>), а не отдельную папку.
+- Для сравнения "до/после" — используй git diff / git stash, а не копию директории.
+- Для временных файлов (скриншоты аудита, логи, черновики) — используй папку /tmp или системную временную директорию ОС, НЕ создавай их внутри или рядом с рабочей директорией репозитория как самостоятельные "проектные" папки.
+- Если нужно проверить, как ведёт себя сборка в чистом окружении — используй git worktree (git worktree add), а не полное копирование директории: это даёт изолированное рабочее дерево без дублирования истории и .git, и легко удаляется через git worktree remove.
+- По завершении любой временной работы (ветки, worktree) — удаляй её сразу (git branch -d / git worktree remove), не оставляй "на всякий случай".
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+Если тебе кажется, что проверка требует отдельной копии проекта — ОСТАНОВИСЬ и спроси пользователя, а не создавай копию самостоятельно.
 
-<!-- END:nextjs-agent-rules -->
+## Единый макет страниц админ-панели
 
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+- Для обычных страниц панели используй общую доступную ширину основного контейнера через `admin-page-full-width`; не центрируй содержимое в узком `max-w-*`, если соседние страницы используют полную ширину.
+- Сохраняй единые боковые отступы, интервалы между секциями, карточки, поля и прямые углы дизайн-системы. Ограничивай ширину только для намеренно узких сценариев, например формы входа или компактного диалога.
+- Перед изменением новой страницы сравни её ширину и плотность с «Настройками» и «Заказами клиентов» на десктопе и мобильном размере.
+- Не меняй произвольные стили и функциональность страницы без необходимости; сначала используй общие компоненты и токены.
