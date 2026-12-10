@@ -41,7 +41,7 @@ describe('system health loading states', () => {
     } as never);
     const markup = renderToStaticMarkup(createElement(SystemHealthPage));
 
-    expect(markup.split('rounded-[var(--radius-input)] border transition-colors select-none')).toHaveLength(4);
+    expect(markup.split('rounded-[var(--radius-badge)] border transition-colors select-none')).toHaveLength(4);
     expect(markup).not.toContain('rounded-2xl');
     expect(markup).not.toContain('btn-secondary');
     expect(markup).toContain('Backend API');

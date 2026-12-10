@@ -549,6 +549,43 @@
     "linkCopied": "Link copied",
     "deleteConfirmMsg": "Delete this file? Existing links to it will stop working."
   },
+  "schedulePage": {
+    "title": "Schedule",
+    "description": "Plan a repeatable week, one time block at a time.",
+    "addBlock": "Add block",
+    "weekly": "Weekly schedule",
+    "loading": "Loading schedule…",
+    "loadError": "Could not load your schedule.",
+    "tryAgain": "Try again",
+    "empty": "Your week is open. Add a block to start planning.",
+    "allBlocks": "All schedule blocks",
+    "newBlock": "New schedule block",
+    "editBlock": "Edit schedule block",
+    "subtitle": "Choose a weekday and a time range.",
+    "closeForm": "Close schedule form",
+    "cancel": "Cancel",
+    "saveBlock": "Save block",
+    "saving": "Saving…",
+    "titleLabel": "Block title",
+    "day": "Day",
+    "starts": "Starts",
+    "ends": "Ends",
+    "category": "Category",
+    "color": "Color",
+    "optional": "Optional",
+    "invalidTime": "End time must be later than start time.",
+    "saveError": "Could not save this block. Please try again.",
+    "created": "Schedule block created",
+    "updated": "Schedule block updated",
+    "deleted": "Schedule block deleted",
+    "deleteError": "Could not delete this block",
+    "weekdays": {
+      "monday": "Monday", "tuesday": "Tuesday", "wednesday": "Wednesday", "thursday": "Thursday", "friday": "Friday", "saturday": "Saturday", "sunday": "Sunday"
+    },
+    "shortWeekdays": {
+      "monday": "Mon", "tuesday": "Tue", "wednesday": "Wed", "thursday": "Thu", "friday": "Fri", "saturday": "Sat", "sunday": "Sun"
+    }
+  },
   "sidebar": {
     "section": {
       "main": "MAIN",
@@ -565,7 +602,7 @@
     "overview": "Overview",
     "projects": "Projects",
     "calendar": "Calendar",
-    "aiInsights": "AI Insights",
+    "schedule": "Schedule",
     "timeTracker": "Time Tracker",
     "goals": "Goals",
     "tasks": "Tasks",

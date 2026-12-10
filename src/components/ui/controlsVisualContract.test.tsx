@@ -48,6 +48,9 @@ describe('shared admin control visual and semantic contract', () => {
     const markup = renderToStaticMarkup(createElement(Input, { 'aria-label': 'Search' }));
     expect(markup).toContain('h-11');
     expect(markup).not.toContain('h-10');
+    expect(markup).toContain('equa-field-control');
+    expect(markup).toContain('focus-visible:border-primary-500');
+    expect(markup).toContain('focus-visible:ring-primary-500/40');
   });
   it('renders storefront button tokens and square checkbox controls', () => {
     const button = renderToStaticMarkup(createElement(Button, null, 'Save'));

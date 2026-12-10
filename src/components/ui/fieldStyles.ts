@@ -1,9 +1,9 @@
 export const fieldContainerClass = "w-full space-y-1.5";
 export const fieldLabelClass = "block text-xs font-semibold tracking-wide text-app select-none";
 export const fieldControlClass = [
-  "h-11 w-full px-3.5 text-sm rounded-[var(--radius-input)] transition-all duration-150 outline-none",
+  "equa-field-control h-11 w-full px-3.5 text-sm rounded-[var(--radius-input)] transition-all duration-150 outline-none",
   "bg-surface border border-app text-app placeholder:text-muted",
-  "focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20",
+  "focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500/40",
   "disabled:cursor-not-allowed disabled:bg-gray-100 dark:disabled:bg-white/5",
 ].join(" ");
 export const fieldErrorClass = "border-red-500 focus:border-red-500 focus:ring-red-500/20";

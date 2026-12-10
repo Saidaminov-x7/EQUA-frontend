@@ -11,13 +11,14 @@ vi.mock('react-router-dom', () => ({ Link: ({ children, to, ...props }: { childr
 vi.mock('../../hooks/useAuth', () => ({ useAuth: () => ({ user: { name: 'Alex' } }) }));
 
 describe('Header', () => {
-  it('shows EQUA search, project, notification and profile controls', () => {
+  it('shows the brand, project, notification and profile controls without command search', () => {
     const markup = renderToStaticMarkup(createElement(Header, {
       title: 'Overview',
       onToggleMobileMenu: vi.fn(),
     }));
 
-    expect(markup).toContain('Search or type a command');
+    expect(markup).not.toContain('Search or type a command');
+    expect(markup).toContain('EQUA overview');
     expect(markup).toContain('New Project');
     expect(markup).toContain('href="/notifications"');
     expect(markup).toContain('href="/profile"');

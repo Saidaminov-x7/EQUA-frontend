@@ -550,6 +550,43 @@
     "uploaded": "Yuklangan",
     "linkCopied": "Havola nusxalandi"
   },
+  "schedulePage": {
+    "title": "Jadval",
+    "description": "Haftani takrorlanuvchi vaqt bloklari bilan rejalashtiring.",
+    "addBlock": "Blok qo‘shish",
+    "weekly": "Haftalik jadval",
+    "loading": "Jadval yuklanmoqda…",
+    "loadError": "Jadvalni yuklab bo‘lmadi.",
+    "tryAgain": "Qayta urinish",
+    "empty": "Hafta bo‘sh. Rejalashtirishni boshlash uchun blok qo‘shing.",
+    "allBlocks": "Barcha jadval bloklari",
+    "newBlock": "Yangi jadval bloki",
+    "editBlock": "Jadval blokini tahrirlash",
+    "subtitle": "Hafta kuni va vaqt oralig‘ini tanlang.",
+    "closeForm": "Jadval formasini yopish",
+    "cancel": "Bekor qilish",
+    "saveBlock": "Blokni saqlash",
+    "saving": "Saqlanmoqda…",
+    "titleLabel": "Blok nomi",
+    "day": "Kun",
+    "starts": "Boshlanishi",
+    "ends": "Tugashi",
+    "category": "Turkum",
+    "color": "Rang",
+    "optional": "Ixtiyoriy",
+    "invalidTime": "Tugash vaqti boshlanish vaqtidan keyin bo‘lishi kerak.",
+    "saveError": "Blokni saqlab bo‘lmadi. Qayta urinib ko‘ring.",
+    "created": "Jadval bloki yaratildi",
+    "updated": "Jadval bloki yangilandi",
+    "deleted": "Jadval bloki o‘chirildi",
+    "deleteError": "Blokni o‘chirib bo‘lmadi",
+    "weekdays": {
+      "monday": "Dushanba", "tuesday": "Seshanba", "wednesday": "Chorshanba", "thursday": "Payshanba", "friday": "Juma", "saturday": "Shanba", "sunday": "Yakshanba"
+    },
+    "shortWeekdays": {
+      "monday": "Du", "tuesday": "Se", "wednesday": "Cho", "thursday": "Pay", "friday": "Ju", "saturday": "Sha", "sunday": "Ya"
+    }
+  },
   "sidebar": {
     "section": {
       "main": "ASOSIY",
@@ -566,7 +603,7 @@
     "overview": "Umumiy ko‘rinish",
     "projects": "Loyihalar",
     "calendar": "Taqvim",
-    "aiInsights": "AI tahlillari",
+    "schedule": "Jadval",
     "timeTracker": "Vaqt hisoblagichi",
     "goals": "Maqsadlar",
     "tasks": "Vazifalar",

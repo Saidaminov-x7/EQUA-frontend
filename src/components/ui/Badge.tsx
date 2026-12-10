@@ -2,7 +2,7 @@ import React from 'react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-export type BadgeVariant = 'success' | 'warning' | 'danger' | 'info' | 'primary' | 'neutral';
+export type BadgeVariant = 'success' | 'warning' | 'danger' | 'info' | 'primary' | 'neutral' | 'status-active' | 'status-progress' | 'status-completed' | 'status-paused' | 'priority-high';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
@@ -27,6 +27,11 @@ export const Badge: React.FC<BadgeProps> = ({
     info: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border-sky-200 dark:border-sky-700/50',
     primary: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200 dark:border-blue-700/50',
     neutral: 'bg-gray-100 text-gray-700 dark:bg-gray-800/80 dark:text-gray-200 border-gray-200 dark:border-gray-700',
+    'status-active': 'badge-semantic-active',
+    'status-progress': 'badge-semantic-progress',
+    'status-completed': 'badge-semantic-completed',
+    'status-paused': 'badge-semantic-paused',
+    'priority-high': 'badge-semantic-high',
   }[variant];
 
   const dotStyles = {
@@ -36,13 +41,18 @@ export const Badge: React.FC<BadgeProps> = ({
     info: 'bg-sky-500',
     primary: 'bg-blue-500',
     neutral: 'bg-gray-400',
+    'status-active': 'bg-emerald-500',
+    'status-progress': 'bg-blue-500',
+    'status-completed': 'bg-gray-400',
+    'status-paused': 'bg-gray-400',
+    'priority-high': 'bg-rose-500',
   }[variant];
 
   return (
     <span
       className={twMerge(
         clsx(
-          'inline-flex items-center gap-1.5 font-semibold rounded-[var(--radius-input)] border transition-colors select-none',
+          'inline-flex items-center gap-1.5 font-semibold rounded-[var(--radius-badge)] border transition-colors select-none',
           size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs',
           variantStyles,
         ),

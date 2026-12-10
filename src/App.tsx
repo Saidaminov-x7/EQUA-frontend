@@ -18,9 +18,9 @@ const TasksPage = lazy(() => import('./pages/TasksPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const HabitsPage = lazy(() => import('./pages/HabitsPage'));
 const CalendarPage = lazy(() => import('./pages/CalendarPage'));
+const SchedulePage = lazy(() => import('./pages/SchedulePage'));
 const IdeasPage = lazy(() => import('./pages/IdeasPage'));
 const TimeTrackerPage = lazy(() => import('./pages/TimeTrackerPage'));
-const AIInsightsPage = lazy(() => import('./pages/AIInsightsPage'));
 const UsersPage = lazy(() => import('./pages/UsersPage'));
 const UserProfilePage = lazy(() => import('./pages/UserProfilePage'));
 const StaffPage = lazy(() => import('./pages/settings/StaffPage'));
@@ -76,10 +76,10 @@ function AdminApp() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/habits" element={<HabitsPage />} />
           <Route path="/calendar" element={<CalendarPage />} />
+          <Route path="/schedule" element={<SchedulePage />} />
           <Route path="/ideas" element={<IdeasPage />} />
           <Route path="/learning" element={<KnowledgeCenterPage />} />
           <Route path="/time-tracker" element={<TimeTrackerPage />} />
-          <Route path="/ai-insights" element={<AIInsightsPage />} />
           <Route path="/media" element={<MediaLibraryPage />} />
           <Route path="/users" element={<UsersPage />} />
           <Route path="/users/:id" element={<UserProfilePage />} />

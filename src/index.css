@@ -51,15 +51,18 @@
   --color-error:       #b42318;
   --color-on-error:    #ffffff;
   --color-info:        #3f6688;
-  --radius:            17px;
-  --radius-card:       17px;
-  --radius-pill:       999px;
-  --radius-input:      12px;
-  --radius-control:    var(--radius-pill);
-  --radius-xs:         8px;
-  --radius-sm:         12px;
-  --radius-md:         17px;
-  --radius-lg:         22px;
+  /* Match the original LOMFINI geometry: square cards and controls, with
+     only tiny radii for compact nested surfaces. Colors remain unchanged. */
+  --radius:            0;
+  --radius-card:       0;
+  --radius-pill:       0;
+  --radius-badge:      0;
+  --radius-input:      0;
+  --radius-control:    0;
+  --radius-xs:         0;
+  --radius-sm:         1px;
+  --radius-md:         2px;
+  --radius-lg:         3px;
   --border-radius:     var(--radius-card);
   --font-family:       var(--font-inter), Arial, sans-serif;
   --font-size-display: clamp(2.5rem, 5vw, 4rem);
@@ -107,6 +110,23 @@
   --shadow-drawer:     -18px 0 48px rgb(0 0 0 / .38);
   --color-accent-violet: #8065f2;
   --color-accent-orange: #f47718;
+
+  /* Shared semantic badge palette. Keep status and priority colors consistent across personal pages. */
+  --badge-active-bg: #ecfdf5;
+  --badge-active-fg: #047857;
+  --badge-active-border: #a7f3d0;
+  --badge-progress-bg: #eff6ff;
+  --badge-progress-fg: #1d4ed8;
+  --badge-progress-border: #bfdbfe;
+  --badge-high-bg: #fff1f2;
+  --badge-high-fg: #be123c;
+  --badge-high-border: #fecdd3;
+  --badge-completed-bg: #f3f4f6;
+  --badge-completed-fg: #374151;
+  --badge-completed-border: #e5e7eb;
+  --badge-paused-bg: var(--badge-completed-bg);
+  --badge-paused-fg: var(--badge-completed-fg);
+  --badge-paused-border: var(--badge-completed-border);
 }
 
 /* ─── Dark Mode CSS Variables ─────────────────────────────────────────────── */
@@ -128,6 +148,18 @@
   --color-sidebar-border: #2b2b2b;
   --color-primary:     #8065f2;
   --color-secondary:   #a992ff;
+  --badge-active-bg: rgb(2 44 34 / .6);
+  --badge-active-fg: #6ee7b7;
+  --badge-active-border: rgb(4 120 87 / .5);
+  --badge-progress-bg: rgb(23 37 84 / .6);
+  --badge-progress-fg: #93c5fd;
+  --badge-progress-border: rgb(29 78 216 / .5);
+  --badge-high-bg: rgb(76 5 25 / .6);
+  --badge-high-fg: #fda4af;
+  --badge-high-border: rgb(190 18 60 / .5);
+  --badge-completed-bg: rgb(31 41 55 / .8);
+  --badge-completed-fg: #e5e7eb;
+  --badge-completed-border: #374151;
   --color-button-hover: #d5d8dd;
   --color-primary-hover: var(--color-button-hover);
   --color-action-bg:   #e7e8ea;
@@ -143,6 +175,14 @@
   --color-info:        #93b9d7;
   --font-family:       var(--font-inter), Arial, sans-serif;
   --shadow-drawer:     -18px 0 48px rgb(0 0 0 / .38);
+}
+
+@layer components {
+  .badge-semantic-active { background-color: var(--badge-active-bg); color: var(--badge-active-fg); border-color: var(--badge-active-border); }
+  .badge-semantic-progress { background-color: var(--badge-progress-bg); color: var(--badge-progress-fg); border-color: var(--badge-progress-border); }
+  .badge-semantic-high { background-color: var(--badge-high-bg); color: var(--badge-high-fg); border-color: var(--badge-high-border); }
+  .badge-semantic-completed { background-color: var(--badge-completed-bg); color: var(--badge-completed-fg); border-color: var(--badge-completed-border); }
+  .badge-semantic-paused { background-color: var(--badge-paused-bg); color: var(--badge-paused-fg); border-color: var(--badge-paused-border); }
 }
 
 .admin-sidebar-resizing, .admin-sidebar-resizing * {
@@ -1010,8 +1050,9 @@ button, [role="button"], summary { user-select: none; }
   text-underline-offset: 3px;
 }
 
-/* Shared EQUA controls keep their requested pill or card radius. */
-.equa-admin-shell :where(button, [role="button"], a[class*="rounded-full"]) { border-radius: var(--radius-pill); }
+/* Rounded utility classes resolve through the shared geometry tokens. */
+.equa-admin-shell .rounded-full { border-radius: var(--radius-pill) !important; }
+.equa-admin-shell .rounded-\[999px\] { border-radius: var(--radius-pill) !important; }
 .equa-admin-shell .rounded-theme { border-radius: var(--radius-card); }
 
 .admin-mobile-navigation {
@@ -1233,16 +1274,22 @@ button, [role="button"], summary { user-select: none; }
   .admin-mobile-navigation { transition-duration: 1ms !important; }
 }
 
-/* EQUA visual language: rounded controls, charcoal chrome and violet/orange accents. */
+/* EQUA visual language: square geometry, charcoal chrome and violet/orange accents. */
 .dark .equa-admin-shell .sidebar-bg { background: #242424 !important; }
-.dark .equa-admin-shell .admin-drawer-link.is-active { background: #111 !important; border-color: #111 !important; color: #fff !important; border-radius: 12px; }
+.dark .equa-admin-shell .admin-drawer-link.is-active { background: #111 !important; border-color: #111 !important; color: #fff !important; border-radius: var(--radius-control) !important; }
 .equa-admin-shell .admin-sidebar-brand { background: #242424 !important; border-color: #303030 !important; }
-.equa-admin-shell .admin-drawer-link { border-radius: 12px; }
+.equa-admin-shell .admin-drawer-link { border-radius: var(--radius-control) !important; }
 .equa-admin-shell .admin-sidebar-section-title { letter-spacing: .15em; }
 .equa-admin-shell button { border-radius: var(--radius-control); }
 .equa-admin-shell :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) { border-radius: var(--radius-input) !important; }
 .equa-admin-shell :where([role="dialog"], [data-radix-dialog-content], .admin-modal) { border-radius: var(--radius-card) !important; }
-.equa-admin-shell .equa-topbar { border: 0; }
+.equa-admin-shell .equa-topbar { border-bottom-color: var(--color-sidebar-border); }
+.equa-field-control:focus-visible {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
 .equa-round-control { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #383838; border-radius: 50%; background: #151515; color: #fff; font-size: 24px; line-height: 1; transition: background .18s ease; }
 .equa-round-control:hover { background: #303030; }
 .equa-overview .recharts-tooltip-wrapper { outline: none; }

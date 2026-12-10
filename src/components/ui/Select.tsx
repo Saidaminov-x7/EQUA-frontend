@@ -163,6 +163,7 @@ export const Select: React.FC<SelectProps> = ({
   const handleOptionsKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
       event.preventDefault();
+      event.stopPropagation();
       setIsOpen(false);
       triggerRef.current?.focus();
       return;
@@ -216,6 +217,7 @@ export const Select: React.FC<SelectProps> = ({
               firstOptionRef.current?.focus();
             }
           } else if (event.key === 'Escape' && isOpen) {
+            event.stopPropagation();
             setIsOpen(false);
           }
         }}

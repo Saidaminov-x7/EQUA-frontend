@@ -65,31 +65,54 @@ export function Modal({
     };
   }, [isOpen, presentation]);
 
+  useEffect(() => {
+    if (!isOpen || presentation === 'page') return;
+
+    const handleFocusLoop = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
+        'a[href]:not([tabindex="-1"]), button:not(:disabled):not([tabindex="-1"]), input:not(:disabled):not([type="hidden"]):not([tabindex="-1"]), select:not(:disabled):not([tabindex="-1"]), textarea:not(:disabled):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])',
+      ));
+      // Portaled listbox options are arrow-key navigation targets, not Tab stops.
+      // Keep Tab order inside the dialog's actual controls so focus never lands
+      // on an option that disappears when the Select closes.
+      const focusable = controls;
+
+      if (!focusable.length) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const active = document.activeElement;
+      const menu = active instanceof HTMLElement ? active.closest<HTMLElement>('[role="listbox"]') : null;
+      const menuSelect = menu && controls.find((control) => control.getAttribute('aria-controls') === menu.id);
+      const currentIndex = focusable.indexOf(menuSelect ?? active as HTMLElement);
+      const activeSelect = active instanceof HTMLElement && active.getAttribute('aria-expanded') === 'true';
+      const isAtBoundary = event.shiftKey ? currentIndex <= 0 : currentIndex === focusable.length - 1;
+      if (!menu && !activeSelect && !isAtBoundary) return;
+
+      event.preventDefault();
+      const nextIndex = currentIndex < 0
+        ? (event.shiftKey ? focusable.length - 1 : 0)
+        : (currentIndex + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length;
+      const next = focusable[nextIndex];
+
+      if (menu) controls.find((control) => control.getAttribute('aria-controls') === menu.id)?.click();
+      next?.focus();
+    };
+
+    document.addEventListener('keydown', handleFocusLoop);
+    return () => document.removeEventListener('keydown', handleFocusLoop);
+  }, [isOpen, presentation]);
+
   const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
       event.stopPropagation();
       onCloseRef.current();
-      return;
-    }
-
-    if (event.key !== 'Tab') return;
-    const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
-      'a[href]:not([tabindex="-1"]), button:not(:disabled):not([tabindex="-1"]), input:not(:disabled):not([type="hidden"]):not([tabindex="-1"]), select:not(:disabled):not([tabindex="-1"]), textarea:not(:disabled):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])',
-    );
-    if (!focusable?.length) {
-      event.preventDefault();
-      dialogRef.current?.focus();
-      return;
-    }
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
     }
   };
 

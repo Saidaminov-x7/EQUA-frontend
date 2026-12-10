@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { Button } from '../ui/Button';
 import type { ComponentType, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { BarChart3, BookOpenText, CalendarDays, FolderKanban, Gauge, Lightbulb, ListTodo, LogOut, Repeat2, Sparkles, Target, Timer, Library, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { BarChart3, BookOpenText, CalendarDays, Clock3, FolderKanban, Gauge, Lightbulb, ListTodo, LogOut, Repeat2, Target, Timer, Library, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { getSidebarWidthPreference } from "./sidebarPreferences";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
@@ -19,14 +19,14 @@ const sections: NavSection[] = [
   { titleKey: "sidebar.section.main", items: [
     { to: "/", labelKey: "sidebar.overview", icon: Gauge },
     { to: "/projects", labelKey: "sidebar.projects", icon: FolderKanban },
-    { to: "/calendar", labelKey: "sidebar.calendar", icon: CalendarDays },
-    { to: "/ai-insights", labelKey: "sidebar.aiInsights", icon: Sparkles },
   ] },
   { titleKey: "sidebar.section.tools", items: [
     { to: "/time-tracker", labelKey: "sidebar.timeTracker", icon: Timer },
     { to: "/analytics", labelKey: "sidebar.analytics", icon: BarChart3 },
   ] },
   { titleKey: "sidebar.section.personal", items: [
+    { to: "/calendar", labelKey: "sidebar.calendar", icon: CalendarDays },
+    { to: "/schedule", labelKey: "sidebar.schedule", icon: Clock3 },
     { to: "/goals", labelKey: "sidebar.goals", icon: Target },
     { to: "/tasks", labelKey: "sidebar.tasks", icon: ListTodo },
     { to: "/habits", labelKey: "sidebar.habits", icon: Repeat2 },
