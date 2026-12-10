@@ -32,7 +32,7 @@ describe('session refresh', () => {
   });
 
   it.each([401, 403])('does not refresh after a public login returns %s', async (status) => {
-    const refresh = vi.spyOn(axios, 'post');
+    const refresh = vi.spyOn(axios, 'post').mockRejectedValue(new AxiosError('Forbidden', 'ERR_BAD_REQUEST', undefined, undefined, { data: {}, status: 403, statusText: 'Forbidden', headers: {}, config: {} as never }));
     const adapter = vi.fn(async (config: InternalAxiosRequestConfig) => {
       throw new AxiosError('Denied', 'ERR_BAD_REQUEST', config, undefined, {
         data: { message: 'internal detail' }, status, statusText: 'Denied', headers: {}, config,
@@ -43,38 +43,8 @@ describe('session refresh', () => {
     expect(adapter).toHaveBeenCalledOnce();
   });
 
-  it('keeps the verified session and opens the dedicated setup page when admin TOTP is required', async () => {
-    useAuthStore.getState().setAuth('verified-token', {
-      id: 'admin-1',
-      name: 'Admin',
-      email: 'admin@example.test',
-      role: 'USER',
-      adminRole: 'SUPER_ADMIN',
-    });
-    const location = { pathname: '/', origin: 'https://equa.test', href: '' };
-    vi.stubGlobal('window', { location });
-    const refresh = vi.spyOn(axios, 'post');
-    const adapter = vi.fn(async (config: InternalAxiosRequestConfig) => {
-      throw new AxiosError('Forbidden', 'ERR_BAD_REQUEST', config, undefined, {
-        data: { code: 'ADMIN_TOTP_SETUP_REQUIRED', message: 'Set up two-factor authentication.' },
-        status: 403,
-        statusText: 'Forbidden',
-        headers: {},
-        config,
-      });
-    });
-
-    await expect(api.get('/api/v1/admin/dashboard', { adapter })).rejects.toMatchObject({
-      response: { status: 403, data: { code: 'ADMIN_TOTP_SETUP_REQUIRED' } },
-    });
-
-    expect(useAuthStore.getState().accessToken).toBe('verified-token');
-    expect(location.href).toBe('/setup-admin-2fa');
-    expect(refresh).not.toHaveBeenCalled();
-  });
-
   it('preserves rate-limit status without retrying or refreshing', async () => {
-    const refresh = vi.spyOn(axios, 'post');
+    const refresh = vi.spyOn(axios, 'post').mockRejectedValue(new AxiosError('Forbidden', 'ERR_BAD_REQUEST', undefined, undefined, { data: {}, status: 403, statusText: 'Forbidden', headers: {}, config: {} as never }));
     const adapter = vi.fn(async (config: InternalAxiosRequestConfig) => {
       throw new AxiosError('Rate limited', 'ERR_BAD_REQUEST', config, undefined, {
         data: { message: 'internal detail' }, status: 429, statusText: 'Too Many Requests', headers: {}, config,
@@ -87,7 +57,7 @@ describe('session refresh', () => {
 
   it('preserves the authenticated session when a protected endpoint denies access with 403', async () => {
     useAuthStore.getState().setAuth('current-token', { id: '1', name: 'Admin', email: 'admin@example.test', role: 'ADMIN' });
-    const refresh = vi.spyOn(axios, 'post');
+    const refresh = vi.spyOn(axios, 'post').mockRejectedValue(new AxiosError('Forbidden', 'ERR_BAD_REQUEST', undefined, undefined, { data: {}, status: 403, statusText: 'Forbidden', headers: {}, config: {} as never }));
     const adapter = vi.fn(async (config: InternalAxiosRequestConfig) => {
       throw new AxiosError('Forbidden', 'ERR_BAD_REQUEST', config, undefined, {
         data: { message: 'Forbidden' }, status: 403, statusText: 'Forbidden', headers: {}, config,

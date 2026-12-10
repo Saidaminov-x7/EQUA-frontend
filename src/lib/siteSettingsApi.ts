@@ -15,7 +15,6 @@ export interface SiteSettings {
 
   // Feature Flags & Integrations
   adaptiveRateLimitEnabled?: boolean;
-  twoFactorAuthEnabled?: boolean;
   tokenRotationEnabled?: boolean;
   fieldEncryptionEnabled?: boolean;
   sessionQuarantineEnabled?: boolean;

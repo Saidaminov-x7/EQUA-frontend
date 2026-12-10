@@ -7,17 +7,16 @@ import { useAuth } from '../hooks/useAuth';
 import type { AdminRoleType } from '../store/authStore';
 
 import FullScreenLoader from './ui/FullScreenLoader';
-import { AdminTotpAccessGate } from './security/AdminTotpAccessGate';
 
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
   requiredAdminRole?: AdminRoleType;
-  skipTotpGate?: boolean;
+
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requiredAdminRole, skipTotpGate = false }) => {
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requiredAdminRole }) => {
   const { isAuthenticated, isAdmin, isInitialized, user } = useAuth();
 
   // Пока идёт инициализация (проверка refresh token) — показываем лоадер
@@ -54,11 +53,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requiredAdmin
     return <Suspense fallback={<FullScreenLoader label="Загрузка страницы..." />}><NotFoundPage /></Suspense>;
   }
 
-  // The setup screen must remain reachable when this gate requires TOTP; it still
-  // requires a server-confirmed authenticated admin session above.
-  if (skipTotpGate) return <>{children}</>;
-
-  return <AdminTotpAccessGate>{children}</AdminTotpAccessGate>;
+  return <>{children}</>;
 };
 
 export default ProtectedRoute;

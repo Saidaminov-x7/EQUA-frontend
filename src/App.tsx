@@ -11,7 +11,6 @@ import { API_ORIGIN_CONFIGURATION_ERROR } from './lib/axios';
 import { ApiConfigurationError } from './components/ApiConfigurationError';
 
 const LoginPage = lazy(() => import('./pages/LoginPage'));
-const AdminTotpSetupPage = lazy(() => import('./pages/AdminTotpSetupPage'));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 const OverviewPage = lazy(() => import('./pages/OverviewPage'));
 const GoalsPage = lazy(() => import('./pages/GoalsPage'));
@@ -39,7 +38,7 @@ const MonitoringPage = lazy(() => import('./pages/MonitoringPage'));
 const KnowledgeCenterPage = lazy(() => import('./pages/knowledge/KnowledgeCenterPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-const Guard = ({ children, role, skipTotpGate }: { children: ReactNode; role?: AdminRoleType; skipTotpGate?: boolean }) => <ProtectedRoute requiredAdminRole={role} skipTotpGate={skipTotpGate}>{children}</ProtectedRoute>;
+const Guard = ({ children, role }: { children: ReactNode; role?: AdminRoleType }) => <ProtectedRoute requiredAdminRole={role}>{children}</ProtectedRoute>;
 
 function MonitoringRoute() {
   const { user } = useAuth();
@@ -70,7 +69,6 @@ function AdminApp() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Suspense fallback={<PageLoading />}><LoginPage /></Suspense>} />
-        <Route path="/setup-admin-2fa" element={<Guard skipTotpGate><Suspense fallback={<PageLoading />}><AdminTotpSetupPage /></Suspense></Guard>} />
         <Route element={<Guard><Layout persistent><Suspense fallback={<PageLoading />}><Outlet /></Suspense></Layout></Guard>}>
           <Route path="/" element={<OverviewPage />} />
           <Route path="/goals" element={<GoalsPage />} />

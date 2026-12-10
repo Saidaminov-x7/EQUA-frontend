@@ -154,11 +154,8 @@ const processQueue = (error: unknown, token: string | null = null) => {
 
 const PUBLIC_AUTH_PATHS = new Set([
   '/auth/login',
-  '/auth/login/verify-totp',
   '/auth/register',
   '/auth/google',
-  '/auth/verify-2fa',
-  '/auth/resend-2fa',
   '/auth/refresh',
   '/auth/logout',
 ]);
@@ -189,19 +186,7 @@ api.interceptors.response.use(
     if (error.response?.status === 429) return Promise.reject(error);
 
     const status = error.response?.status;
-    if ((status !== 401 && status !== 403) || isPublicAuthRequest(originalRequest?.url)) {
-      return Promise.reject(error);
-    }
-
-    if (status === 403) {
-      const responseData = error.response?.data as { code?: unknown } | undefined;
-      if (responseData?.code === 'ADMIN_TOTP_SETUP_REQUIRED') {
-        if (typeof window !== 'undefined' && window.location.pathname !== '/setup-admin-2fa') {
-          window.location.href = '/setup-admin-2fa';
-        }
-        return Promise.reject(error);
-      }
-
+    if (status !== 401 || isPublicAuthRequest(originalRequest?.url)) {
       return Promise.reject(error);
     }
 

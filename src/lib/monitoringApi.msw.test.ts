@@ -55,6 +55,7 @@ describe('backend monitoring API with MSW', () => {
 
   it('surfaces protected API failures instead of fabricating metrics', async () => {
     server.use(http.get('*/admin/monitoring/metrics', () => HttpResponse.json({ message: 'forbidden' }, { status: 403 })));
+    server.use(http.get('http://localhost/api/backend/auth/csrf', () => HttpResponse.json({ csrfToken: 'csrf-test' })));
     await expect(getBackendMonitoringSnapshot()).rejects.toMatchObject({ response: { status: 403 } });
   });
 
