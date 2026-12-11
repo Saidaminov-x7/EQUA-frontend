@@ -165,7 +165,7 @@
   --color-action-bg:   #e7e8ea;
   --color-on-action:   #17191c;
   --color-sale:        #ff6577;
-  --color-on-primary:  #181818;
+  --color-on-primary:  #080808;
   --color-overlay:     rgb(0 0 0 / .58);
   --shadow-card: 0 1px 2px rgb(0 0 0 / .28), 0 8px 22px rgb(0 0 0 / .16);
   --color-success:     #78bd94;
@@ -557,14 +557,14 @@ input[type="number"]::-webkit-outer-spin-button {
 *::-webkit-scrollbar-thumb:hover { background-color: var(--color-scrollbar-thumb-hover); }
 
 .admin-loader-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.admin-loader-mark { width: 96px; height: 96px; filter: brightness(0); }
-.dark .admin-loader-mark { filter: brightness(0) invert(1); }
+.admin-loader-mark { width: 72px; height: 72px; filter: none; }
+.dark .admin-loader-mark { filter: none; }
 .admin-loader-spinner { width: 28px; height: 28px; margin-top: 20px; }
-.admin-spinner-ring { border-color: rgb(255 255 255 / .72) !important; border-top-color: #fff !important; filter: drop-shadow(0 0 1px rgb(0 0 0 / .7)); }
-.admin-spinner-icon { color: #fff !important; filter: drop-shadow(0 0 1px rgb(0 0 0 / .7)); }
+.admin-spinner-ring { border-color: currentColor !important; border-right-color: transparent !important; }
+.admin-spinner-icon { color: currentColor; }
 .admin-loader-caption { height: 14px; margin-top: 12px; line-height: 14px; }
 @media (min-width: 1024px) {
-  .admin-loader-mark { width: 144px; height: 144px; }
+  .admin-loader-mark { width: 88px; height: 88px; }
 }
 html:has(.admin-full-screen-loader),
 body:has(.admin-full-screen-loader) { overflow: hidden; }
@@ -1003,6 +1003,10 @@ button, [role="button"], summary { user-select: none; }
   pointer-events: none;
 }
 
+@media (max-width: 767px) {
+  .equa-admin-shell main.admin-scroll > .admin-dot-grid-canvas { opacity: .3; }
+}
+
 .equa-admin-shell .admin-page-frame {
   position: relative;
   z-index: 1;
@@ -1277,7 +1281,8 @@ button, [role="button"], summary { user-select: none; }
 /* EQUA visual language: square geometry, charcoal chrome and violet/orange accents. */
 .dark .equa-admin-shell .sidebar-bg { background: #242424 !important; }
 .dark .equa-admin-shell .admin-drawer-link.is-active { background: #111 !important; border-color: #111 !important; color: #fff !important; border-radius: var(--radius-control) !important; }
-.equa-admin-shell .admin-sidebar-brand { background: #242424 !important; border-color: #303030 !important; }
+.equa-admin-shell .admin-sidebar-brand { background: var(--color-sidebar-bg) !important; border-color: var(--color-sidebar-border) !important; }
+.dark .equa-admin-shell .admin-sidebar-brand { background: #242424 !important; border-color: #303030 !important; }
 .equa-admin-shell .admin-drawer-link { border-radius: var(--radius-control) !important; }
 .equa-admin-shell .admin-sidebar-section-title { letter-spacing: .15em; }
 .equa-admin-shell button { border-radius: var(--radius-control); }
@@ -1290,8 +1295,8 @@ button, [role="button"], summary { user-select: none; }
   outline-offset: 2px;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
-.equa-round-control { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #383838; border-radius: 50%; background: #151515; color: #fff; font-size: 24px; line-height: 1; transition: background .18s ease; }
-.equa-round-control:hover { background: #303030; }
+.equa-round-control { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font-size: 24px; line-height: 1; transition: background .18s ease; }
+.equa-round-control:hover { background: var(--color-surface-soft); }
 .equa-overview .recharts-tooltip-wrapper { outline: none; }
 .dark .equa-admin-shell :where(.equa-topbar, .equa-overview) .bg-white { background-color: #fff !important; }
 .dark .equa-admin-shell .equa-overview .bg-white { color: #111 !important; }
@@ -1300,4 +1305,4 @@ button, [role="button"], summary { user-select: none; }
 .dark .equa-admin-shell .equa-overview .bg-white .bg-black :where(svg, span) { color: #fff !important; }
 .dark .equa-admin-shell .equa-topbar a.bg-white { color: #111 !important; }
 .equa-admin-shell .equa-overview .bg-gradient-to-br { background: linear-gradient(135deg, #8065f2, #5140a9) !important; }
-.equa-admin-shell .equa-overview .equa-round-control { border-radius: 50%; }
+.equa-admin-shell .equa-overview .equa-round-control { border-radius: var(--radius-control); }

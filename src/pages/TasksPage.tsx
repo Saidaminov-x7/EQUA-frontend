@@ -39,19 +39,19 @@ export default function TasksPage() {
     <div className="admin-page-full-width space-y-6">
       <PersonalPageHeader title="Tasks" description="Keep the next actions clear, prioritized, and easy to move forward." actionLabel="Add task" onAction={() => setIsOpen(true)} />
       <section aria-label="Task summary" className="grid gap-3 sm:grid-cols-3">
-        <Card padding="md" className="border-app bg-[#101010]"><p className="text-sm text-muted">Open tasks</p><strong className="mt-3 block text-3xl font-semibold text-app">{openTasks.length}</strong></Card>
-        <Card padding="md" className="border-app bg-[#101010]"><p className="text-sm text-muted">In progress</p><strong className="mt-3 block text-3xl font-semibold text-app">{tasks.filter((task) => task.status === 'IN_PROGRESS').length}</strong></Card>
-        <Card padding="md" className="border-app bg-[#101010]"><p className="text-sm text-muted">Completed</p><strong className="mt-3 block text-3xl font-semibold text-app">{tasks.filter((task) => task.status === 'DONE').length}</strong></Card>
+        <Card padding="md" className="border-app bg-surface"><p className="text-sm text-muted">Open tasks</p><strong className="mt-3 block text-3xl font-semibold text-app">{openTasks.length}</strong></Card>
+        <Card padding="md" className="border-app bg-surface"><p className="text-sm text-muted">In progress</p><strong className="mt-3 block text-3xl font-semibold text-app">{tasks.filter((task) => task.status === 'IN_PROGRESS').length}</strong></Card>
+        <Card padding="md" className="border-app bg-surface"><p className="text-sm text-muted">Completed</p><strong className="mt-3 block text-3xl font-semibold text-app">{tasks.filter((task) => task.status === 'DONE').length}</strong></Card>
       </section>
       <CollectionState loading={query.isLoading} error={query.isError} empty={false}>
         {tasks.length ? <section aria-label="Task list" className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
           {tasks.map((task) => {
             const status = task.status ?? 'TODO';
             const priority = task.priority ?? 'MEDIUM';
-            return <Card as="article" key={task.id} padding="lg" className="flex h-full flex-col border-app bg-[#101010] shadow-card">
+            return <Card as="article" key={task.id} padding="lg" className="flex h-full flex-col border-app bg-surface shadow-card">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className={`mt-0.5 grid size-10 shrink-0 place-items-center rounded-2xl bg-violet-500/10 ${status === 'DONE' ? 'text-muted' : status === 'IN_PROGRESS' ? 'text-blue-300' : 'text-violet-300'}`}>
+                  <span className={`mt-0.5 grid size-10 shrink-0 place-items-center rounded-2xl bg-violet-500/10 ${status === 'DONE' ? 'text-muted' : status === 'IN_PROGRESS' ? 'text-blue-300' : 'text-violet-700 dark:text-violet-300'}`}>
                     {status === 'DONE' ? <Check size={17} aria-hidden="true" /> : status === 'IN_PROGRESS' ? <Clock3 size={17} aria-hidden="true" /> : <Circle size={17} aria-hidden="true" />}
                   </span>
                   <div className="min-w-0">
@@ -73,8 +73,8 @@ export default function TasksPage() {
               </div>
             </Card>;
           })}
-        </section> : <Card as="section" padding="lg" className="border-app bg-[#101010] text-center [background-image:none]" aria-label="No tasks yet">
-          <span className="mx-auto inline-flex rounded-2xl bg-violet-500/15 p-3 text-violet-300"><Check size={22} aria-hidden="true" /></span>
+        </section> : <Card as="section" padding="lg" className="border-app bg-surface text-center [background-image:none]" aria-label="No tasks yet">
+          <span className="mx-auto inline-flex rounded-2xl bg-violet-500/15 p-3 text-violet-700 dark:text-violet-300"><Check size={22} aria-hidden="true" /></span>
           <h2 className="mt-4 text-lg font-semibold text-app">A clear next step starts here</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">Add a task to prioritize what needs attention and keep the due date in view.</p>
           <Button type="button" variant="outline" className="mt-5 rounded-full" onClick={() => setIsOpen(true)}>Create your first task</Button>

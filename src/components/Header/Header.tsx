@@ -8,7 +8,7 @@ interface HeaderProps { title?: string; onToggleMobileMenu?: () => void; isMobil
 
 export default function Header({ title, onToggleMobileMenu, isMobileMenuOpen = false, mobileMenuTriggerRef }: HeaderProps) {
   const { user } = useAuth();
-  return <header className="equa-topbar sticky top-0 z-30 flex min-h-[76px] w-full items-center gap-4 border-b border-white/10 bg-[#242424] px-4 text-white shadow-card md:px-6">
+  return <header className="equa-topbar sticky top-0 z-30 flex min-h-16 w-full items-center gap-4 border-b border-white/10 bg-[#242424] px-4 text-white shadow-card md:px-6">
     <div className="flex min-w-0 flex-1 items-center gap-3">
       {onToggleMobileMenu && <Button size="icon" variant="ghost" ref={mobileMenuTriggerRef} type="button" onClick={onToggleMobileMenu} aria-label={isMobileMenuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={isMobileMenuOpen} aria-controls="admin-mobile-navigation" className="rounded-full text-white lg:hidden">{isMobileMenuOpen ? <X size={19} /> : <Menu size={19} />}</Button>}
       <Link to="/" className="flex items-center gap-2 lg:hidden" aria-label="EQUA overview"><img src="/brand/equa-symbol.svg" width={34} height={34} alt=""/><span className="hidden text-base font-semibold sm:inline">Equa</span></Link>

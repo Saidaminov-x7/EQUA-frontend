@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { useAuthStore } from '../store/authStore';
-import { getProfileApi, updateProfileApi, changePasswordApi, uploadMediaApi } from '../lib/profileApi';
+import { getProfileApi, updateProfileApi, uploadMediaApi } from '../lib/profileApi';
 import { logoutApi } from '../lib/authApi';
 import { AdminSecuritySection } from '../components/security/AdminSecuritySection';
 import { Button } from '../components/ui/Button';
@@ -54,13 +54,6 @@ const ProfilePage: React.FC = () => {
   }, [profile]);
   // oxlint-enable react/set-state-in-effect
 
-  // Состояния формы смены пароля
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [passwordSuccess, setPasswordSuccess] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-
   // Мутация обновления профиля
   const updateProfileMutation = useMutation({
     mutationFn: updateProfileApi,
@@ -74,23 +67,6 @@ const ProfilePage: React.FC = () => {
     onError: (err: unknown) => {
       const error = err as { response?: { data?: { message?: string } } };
       setProfileError(error.response?.data?.message || t('profile.saveFailed'));
-    },
-  });
-
-  // Мутация смены пароля
-  const changePasswordMutation = useMutation({
-    mutationFn: changePasswordApi,
-    onSuccess: () => {
-      setPasswordSuccess(t('profile.passwordUpdated'));
-      setPasswordError('');
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmPassword('');
-      setTimeout(() => setPasswordSuccess(''), 3000);
-    },
-    onError: (err: unknown) => {
-      const error = err as { response?: { data?: { message?: string } } };
-      setPasswordError(error.response?.data?.message || t('profile.passwordUpdateFailed'));
     },
   });
 
@@ -117,24 +93,6 @@ const ProfilePage: React.FC = () => {
     setProfileSuccess('');
     setProfileError('');
     updateProfileMutation.mutate({ name, avatar, telegramId: telegramId.trim() || '' });
-  };
-
-  const handlePasswordSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPasswordSuccess('');
-    setPasswordError('');
-
-    if (newPassword !== confirmPassword) {
-      setPasswordError(t('profile.passwordMismatch'));
-      return;
-    }
-
-    if (newPassword.length < 8 || !/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/\d/.test(newPassword)) {
-      setPasswordError(t('profile.passwordRequirements'));
-      return;
-    }
-
-    changePasswordMutation.mutate({ currentPassword, newPassword });
   };
 
   const handleLogout = async () => {
@@ -314,68 +272,6 @@ const ProfilePage: React.FC = () => {
 
         <AdminSecuritySection />
 
-        {/* Секция смены пароля */}
-        <SurfaceCard>
-          <h3 className="text-base font-semibold text-app mb-4">{t('profile.changePassword')}</h3>
-          {passwordSuccess && (
-            <div className="p-3 mb-4 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 text-sm border border-green-200 dark:border-green-800">
-              {passwordSuccess}
-            </div>
-          )}
-          {passwordError && (
-            <div className="p-3 mb-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm border border-red-200 dark:border-red-800">
-              {passwordError}
-            </div>
-          )}
-
-          <form onSubmit={handlePasswordSubmit} className="space-y-4 max-w-md">
-            <div>
-              <label htmlFor="profile-current-password" className="block text-sm font-medium text-app mb-1.5">{t('profile.currentPassword')}</label>
-              <SharedInput
-                id="profile-current-password"
-                type="password"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            <div>
-              <label htmlFor="profile-new-password" className="block text-sm font-medium text-app mb-1.5">{t('profile.newPassword')}</label>
-              <SharedInput
-                id="profile-new-password"
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                required
-                minLength={8}
-                autoComplete="new-password"
-              />
-              <p className="mt-1 text-xs text-muted">{t('profile.passwordRequirements')}</p>
-            </div>
-
-            <div>
-              <label htmlFor="profile-confirm-password" className="block text-sm font-medium text-app mb-1.5">{t('profile.confirmPassword')}</label>
-              <SharedInput
-                id="profile-confirm-password"
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                minLength={8}
-              />
-            </div>
-
-            <Button
-              type="submit"
-              disabled={changePasswordMutation.isPending}
-              loading={changePasswordMutation.isPending}
-              loadingLabel={t('profile.passwordUpdating')}
-            >
-              {changePasswordMutation.isPending ? t('profile.passwordUpdating') : t('profile.updatePassword')}
-            </Button>
-          </form>
-        </SurfaceCard>
       </PageFrame>
     </Layout>
   );

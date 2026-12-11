@@ -8,10 +8,10 @@ export const FullScreenLoader: React.FC<FullScreenLoaderProps> = ({
   label = 'Загрузка панели управления...',
 }) => {
   return (
-    <div className="admin-full-screen-loader pointer-events-auto fixed inset-0 z-[9999] flex items-center justify-center bg-app text-app transition-colors duration-200">
+    <div role="status" aria-live="polite" className="admin-full-screen-loader pointer-events-auto fixed inset-0 z-[9999] flex items-center justify-center bg-app text-app transition-colors duration-200">
       <div className="admin-loader-content flex flex-col items-center text-center">
         <img
-          src="/brand/equa-mark.svg"
+          src="/brand/equa-symbol.svg"
           alt="EQUA"
           className="admin-loader-mark shrink-0 object-contain"
         />

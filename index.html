@@ -46,15 +46,15 @@
       transition:opacity 0.25s ease;
     ">
       <div class="static-loader-content">
-        <img id="static-loader-logo" src="/brand/equa-mark.svg" width="96" height="96" alt="EQUA">
+        <img id="static-loader-logo" src="/brand/equa-symbol.svg" width="96" height="96" alt="EQUA">
         <div class="static-loader-spinner" aria-hidden="true"></div>
         <p class="static-loader-caption" role="status">Загружаем панель управления…</p>
       </div>
     </div>
     <style>
       @keyframes sl-spin{to{transform:rotate(360deg)}}
-      .static-loader-content{display:flex;flex-direction:column;align-items:center;text-align:center}#static-loader-logo{display:block;width:96px;height:96px;object-fit:contain;filter:brightness(0)}.dark #static-loader-logo{filter:brightness(0) invert(1)}html:has(#static-loader),body:has(#static-loader){overflow:hidden}.static-loader-spinner{margin-top:20px;width:28px;height:28px;border-radius:50%;border:2px solid rgb(255 255 255 / .72);border-top-color:#fff;filter:drop-shadow(0 0 1px rgb(0 0 0 / .7));animation:sl-spin .7s linear infinite}.static-loader-caption{height:14px;margin:12px 0 0;font:500 12px/14px system-ui}
-      @media (min-width:1024px){#static-loader-logo{width:144px;height:144px}}
+      .static-loader-content{display:flex;flex-direction:column;align-items:center;text-align:center}#static-loader-logo{display:block;width:72px;height:72px;object-fit:contain;filter:none}.dark #static-loader-logo{filter:none}html:has(#static-loader),body:has(#static-loader){overflow:hidden}.static-loader-spinner{margin-top:20px;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;filter:drop-shadow(0 0 1px rgb(0 0 0 / .7));animation:sl-spin .7s linear infinite}.static-loader-caption{height:14px;margin:12px 0 0;font:500 12px/14px system-ui}
+      @media (min-width:1024px){#static-loader-logo{width:88px;height:88px}}
       @media(prefers-reduced-motion:reduce){.static-loader-spinner{animation:none}}
       .dark #static-loader{--sl-bg:#111315;--sl-border:#30353c;color:#f2f3f3}
       #static-loader{--sl-bg:#ffffff;--sl-border:#e5e3df;color:#202124}

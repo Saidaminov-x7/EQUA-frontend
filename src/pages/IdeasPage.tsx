@@ -37,14 +37,14 @@ export default function IdeasPage() {
   return <Layout title="Ideas">
     <div className="admin-page-full-width space-y-6">
       <PersonalPageHeader title="Ideas" description="Capture a spark while it is fresh, then come back to develop it." actionLabel="Capture an idea" onAction={() => setIsFormOpen(true)} />
-      <Card padding="md" className="flex items-center gap-3 border-app bg-[#101010]">
+      <Card padding="md" className="flex items-center gap-3 border-app bg-surface">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-amber-500/10 text-amber-300"><Sparkles size={18} aria-hidden="true" /></span>
         <p className="text-sm text-muted">{ideas.length ? `${ideas.length} ${ideas.length === 1 ? 'idea' : 'ideas'} saved for later.` : 'Your idea board is ready when inspiration strikes.'}</p>
       </Card>
 
       <CollectionState loading={query.isLoading} error={query.isError} empty={!query.isLoading && !query.isError && ideas.length === 0}>
         <section aria-label="Saved ideas" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {ideas.map((idea) => <Card as="article" key={idea.id} padding="lg" className="flex min-h-64 flex-col border-app bg-[#101010] shadow-card">
+          {ideas.map((idea) => <Card as="article" key={idea.id} padding="lg" className="flex min-h-64 flex-col border-app bg-surface shadow-card">
             <div className="flex items-start justify-between gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-amber-500/10 text-amber-300"><Lightbulb size={18} aria-hidden="true" /></span>
               <div className="flex gap-1">

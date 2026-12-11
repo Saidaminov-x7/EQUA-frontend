@@ -39,7 +39,7 @@ export default function GoalsPage() {
     <div className="admin-page-full-width space-y-6">
       <PersonalPageHeader title="Goals" description="Turn your priorities into visible progress, one milestone at a time." actionLabel="Add goal" onAction={() => setIsOpen(true)} />
       <section aria-label="Goal summary" className="grid gap-3 sm:grid-cols-3">
-        {(['ACTIVE', 'COMPLETED', 'PAUSED'] as const).map((status) => <Card key={status} padding="md" className="border-app bg-[#101010]">
+        {(['ACTIVE', 'COMPLETED', 'PAUSED'] as const).map((status) => <Card key={status} padding="md" className="border-app bg-surface">
           <div className="flex items-center justify-between"><span className="text-sm text-muted">{statusLabel[status]}</span><Badge variant={statusVariants[status]} size="sm">{statusLabel[status]}</Badge></div>
           <strong className="mt-3 block text-3xl font-semibold text-app">{goals.filter((goal) => (goal.status ?? 'ACTIVE') === status).length}</strong>
         </Card>)}
@@ -49,9 +49,9 @@ export default function GoalsPage() {
           {goals.map((goal) => {
             const status = goal.status ?? 'ACTIVE';
             const progress = Math.max(0, Math.min(100, goal.progress ?? 0));
-            return <Card as="article" key={goal.id} padding="lg" className="border-app bg-[#101010]">
+            return <Card as="article" key={goal.id} padding="lg" className="border-app bg-surface">
               <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-start gap-3"><span className="mt-0.5 rounded-2xl bg-violet-500/15 p-2.5 text-violet-300"><Target size={19} aria-hidden="true" /></span><div className="min-w-0"><h2 className="break-words text-lg font-semibold text-app">{goal.title || 'Untitled goal'}</h2><p className="mt-1 text-sm text-muted">{goal.targetDate ? `Target ${formatDate(goal.targetDate)}` : 'No target date'}</p></div></div>
+                <div className="flex min-w-0 items-start gap-3"><span className="mt-0.5 rounded-2xl bg-violet-500/15 p-2.5 text-violet-700 dark:text-violet-300"><Target size={19} aria-hidden="true" /></span><div className="min-w-0"><h2 className="break-words text-lg font-semibold text-app">{goal.title || 'Untitled goal'}</h2><p className="mt-1 text-sm text-muted">{goal.targetDate ? `Target ${formatDate(goal.targetDate)}` : 'No target date'}</p></div></div>
                 <Badge variant={statusVariants[status]}>{statusLabel[status]}</Badge>
               </div>
               {goal.description && <p className="mt-5 line-clamp-2 text-sm leading-6 text-muted">{goal.description}</p>}
@@ -66,8 +66,8 @@ export default function GoalsPage() {
               </div>
             </Card>;
           })}
-        </section> : <Card as="section" padding="lg" className="border-app bg-[#101010] text-center [background-image:none]" aria-label="No goals yet">
-          <span className="mx-auto inline-flex rounded-2xl bg-violet-500/15 p-3 text-violet-300"><Target size={22} aria-hidden="true" /></span>
+        </section> : <Card as="section" padding="lg" className="border-app bg-surface text-center [background-image:none]" aria-label="No goals yet">
+          <span className="mx-auto inline-flex rounded-2xl bg-violet-500/15 p-3 text-violet-700 dark:text-violet-300"><Target size={22} aria-hidden="true" /></span>
           <h2 className="mt-4 text-lg font-semibold text-app">Make progress visible</h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">Add a goal to keep its progress, target date, and next milestone in one place.</p>
           <Button type="button" variant="outline" className="mt-5 rounded-full" onClick={() => setIsOpen(true)}>Create your first goal</Button>

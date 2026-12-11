@@ -37,11 +37,6 @@ describe('ProfilePage localization and form semantics', () => {
       'profile.emailReadOnly',
       'profile.phone',
       'profile.telegramId',
-      'profile.changePassword',
-      'profile.currentPassword',
-      'profile.newPassword',
-      'profile.confirmPassword',
-      'profile.passwordRequirements',
     ]) {
       expect(markup).toContain(key);
     }
@@ -51,14 +46,12 @@ describe('ProfilePage localization and form semantics', () => {
       'profile-email',
       'profile-phone',
       'profile-telegram-id',
-      'profile-current-password',
-      'profile-new-password',
-      'profile-confirm-password',
     ]) {
       expect(markup).toContain(`for="${id}"`);
       expect(markup).toContain(`id="${id}"`);
     }
-    expect(markup).toContain('minLength="8"');
+    expect(markup).not.toContain('profile-current-password');
+    expect(markup).not.toContain('profile.changePassword');
     expect(markup).toContain('data-testid="security"');
   });
 

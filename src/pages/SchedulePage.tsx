@@ -47,7 +47,7 @@ export default function SchedulePage() {
   return <Layout title={t('schedulePage.title')}>
     <div className="admin-page-full-width space-y-6">
       <PersonalPageHeader title={t('schedulePage.title')} description={t('schedulePage.description')} actionLabel={t('schedulePage.addBlock')} onAction={() => setOpen(true)} />
-      <Card padding="md" className="border-app bg-[#101010]">
+      <Card padding="md" className="border-app bg-surface">
         <div className="mb-4 flex items-center gap-2 text-sm text-muted"><Clock3 size={16} aria-hidden="true" />{t('schedulePage.weekly')}</div>
         {query.isLoading ? <p role="status" className="py-8 text-center text-sm text-muted">{t('schedulePage.loading')}</p> : query.isError ? <div className="py-8 text-center"><p role="alert" className="text-sm text-rose-400">{t('schedulePage.loadError')}</p><Button type="button" variant="outline" className="mt-3" onClick={() => void query.refetch()}>{t('schedulePage.tryAgain')}</Button></div> : (
           <div className="overflow-x-auto">

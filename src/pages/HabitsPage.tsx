@@ -51,9 +51,9 @@ export default function HabitsPage() {
     <div className="admin-page-full-width space-y-6">
       <PersonalPageHeader title="Habits" description="Build a steady rhythm and keep a clear view of your recent check-ins." actionLabel="Add habit" onAction={openCreate} />
       <section aria-label="Habit summary" className="grid gap-3 sm:grid-cols-3">
-        <Card padding="md" className="border-app bg-[#101010] [background-image:none]"><p className="text-sm text-muted">Total habits</p><p className="mt-2 text-2xl font-semibold text-app">{collection.query.data?.length ?? '—'}</p></Card>
-        <Card padding="md" className="border-app bg-[#101010] [background-image:none]"><p className="text-sm text-muted">Active</p><p className="mt-2 text-2xl font-semibold text-app">{collection.query.isLoading ? '—' : activeCount}</p></Card>
-        <Card padding="md" className="border-app bg-[#101010] [background-image:none]"><p className="text-sm text-muted">Today</p><p className="mt-2 text-2xl font-semibold text-app">{collection.query.data?.filter((habit) => (habit.checkIns ?? []).some((item) => dateKey(item.date) === todayKey)).length ?? '—'}</p></Card>
+        <Card padding="md" className="border-app bg-surface [background-image:none]"><p className="text-sm text-muted">Total habits</p><p className="mt-2 text-2xl font-semibold text-app">{collection.query.data?.length ?? '—'}</p></Card>
+        <Card padding="md" className="border-app bg-surface [background-image:none]"><p className="text-sm text-muted">Active</p><p className="mt-2 text-2xl font-semibold text-app">{collection.query.isLoading ? '—' : activeCount}</p></Card>
+        <Card padding="md" className="border-app bg-surface [background-image:none]"><p className="text-sm text-muted">Today</p><p className="mt-2 text-2xl font-semibold text-app">{collection.query.data?.filter((habit) => (habit.checkIns ?? []).some((item) => dateKey(item.date) === todayKey)).length ?? '—'}</p></Card>
       </section>
       <CollectionState loading={collection.query.isLoading} error={collection.query.isError} empty={!collection.query.isLoading && !collection.query.isError && !collection.query.data?.length}>
         <section aria-label="Your habits" className="grid gap-4 lg:grid-cols-2">
@@ -63,7 +63,7 @@ export default function HabitsPage() {
             const todayChecked = checkedDates.has(todayKey);
             const streak = getHabitStreak(checkIns.map((item) => item.date), today);
             const days = getRecentHabitDays(today);
-            return <Card as="article" key={habit.id} padding="lg" className="border-app bg-[#101010] [background-image:none]">
+            return <Card as="article" key={habit.id} padding="lg" className="border-app bg-surface [background-image:none]">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0"><h2 className="truncate text-lg font-semibold text-app">{habit.title}</h2><div className="mt-3 flex flex-wrap gap-2"><Badge variant={habit.status === 'ACTIVE' ? 'status-active' : 'status-paused'}>{habit.status === 'ACTIVE' ? 'Active' : 'Archived'}</Badge><Badge variant="neutral">{habit.cadence.toLowerCase()}</Badge></div></div>
                 <div className="flex gap-1"><Button type="button" variant="ghost" size="icon" aria-label={`Edit ${habit.title}`} onClick={() => openEdit(habit)}><Pencil size={16} /></Button><Button type="button" variant="ghost" size="icon" aria-label={`Delete ${habit.title}`} disabled={collection.remove.isPending} onClick={() => collection.remove.mutate(habit.id)}><Trash2 size={16} /></Button></div>

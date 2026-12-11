@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { Button } from '../ui/Button';
 import type { ComponentType, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { BarChart3, BookOpenText, CalendarDays, Clock3, FolderKanban, Gauge, Lightbulb, ListTodo, LogOut, Repeat2, Target, Timer, Library, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { BarChart3, BookOpenText, CalendarDays, Clock3, FolderKanban, Gauge, Lightbulb, ListTodo, LogOut, Repeat2, Target, Timer, Library, PanelLeftClose, PanelLeftOpen, Settings, X } from "lucide-react";
 import { getSidebarWidthPreference } from "./sidebarPreferences";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
@@ -33,6 +33,7 @@ const sections: NavSection[] = [
     { to: "/ideas", labelKey: "sidebar.ideas", icon: Lightbulb },
     { to: "/learning", labelKey: "sidebar.learning", icon: BookOpenText },
     { to: "/knowledge", labelKey: "sidebar.knowledge", icon: Library },
+    { to: "/settings/general", labelKey: "sidebar.settings", icon: Settings },
   ] },
 ];
 
@@ -233,7 +234,7 @@ export default function Sidebar({ onCloseMobile }: { onCloseMobile?: () => void 
                   className={({ isActive }) => `admin-drawer-link flex min-h-11 items-center gap-3 px-3 py-2 text-sm transition-colors ${isActive ? "is-active" : ""}`}
                 >
                   <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-                  <span className="admin-sidebar-label truncate">{labelKey === "sidebar.devices" ? devicesLabel : labelKey === "sidebar.monitoring" ? monitoringLabel : t(labelKey)}</span>
+                  <span className="admin-sidebar-label truncate">{labelKey === "sidebar.settings" ? (i18n.language.startsWith("uz") ? "Sozlamalar" : i18n.language.startsWith("en") ? "Settings" : "Настройки") : labelKey === "sidebar.devices" ? devicesLabel : labelKey === "sidebar.monitoring" ? monitoringLabel : t(labelKey)}</span>
                 </NavLink>
               ))}
             </div>

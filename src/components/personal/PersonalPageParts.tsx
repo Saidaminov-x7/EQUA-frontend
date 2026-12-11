@@ -48,8 +48,8 @@ export function CollectionState({
   empty: boolean;
   children: ReactNode;
 }) {
-  if (loading) return <Card padding="lg" className="border-app bg-[#101010] [background-image:none] text-sm text-muted">Loading your items…</Card>;
-  if (error) return <Card padding="lg" role="alert" className="flex items-center gap-3 border-rose-500/30 bg-[#101010] [background-image:none] text-sm text-app"><AlertCircle size={18} className="text-rose-400" />Could not load your items. Refresh to try again.</Card>;
-  if (empty) return <Card as="section" padding="lg" className="border-app bg-[#101010] [background-image:none] text-center"><p className="text-lg font-medium text-app">Nothing here yet</p><p className="mt-2 text-sm text-muted">Create your first item to see it in your workspace.</p></Card>;
+  if (loading) return <Card padding="lg" className="border-app bg-surface [background-image:none] text-sm text-muted">Loading your items…</Card>;
+  if (error) return <Card padding="lg" role="alert" className="flex items-center gap-3 border-rose-500/30 bg-surface [background-image:none] text-sm text-app"><AlertCircle size={18} className="text-rose-400" />Could not load your items. Refresh to try again.</Card>;
+  if (empty) return <Card as="section" padding="lg" className="border-app bg-surface [background-image:none] text-center"><p className="text-lg font-medium text-app">Nothing here yet</p><p className="mt-2 text-sm text-muted">Create your first item to see it in your workspace.</p></Card>;
   return children;
 }

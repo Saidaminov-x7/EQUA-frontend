@@ -52,19 +52,19 @@ export default function ProjectsPage() {
       <PersonalPageHeader title="Projects" description="Keep your active work and longer efforts organized in one place." actionLabel="Add project" onAction={() => setIsOpen(true)} />
 
       <section aria-label="Project overview" className="grid gap-3 sm:grid-cols-3">
-        <Card padding="md" className="border-app bg-[#101010]"><p className="text-sm text-muted">All projects</p><strong className="mt-2 block text-2xl text-app">{projects.length}</strong></Card>
-        <Card padding="md" className="border-app bg-[#101010]"><p className="text-sm text-muted">In progress</p><strong className="mt-2 block text-2xl text-app">{activeCount}</strong></Card>
-        <Card padding="md" className="border-app bg-[#101010]"><p className="text-sm text-muted">Completed</p><strong className="mt-2 block text-2xl text-app">{completedCount}</strong></Card>
+        <Card padding="md" className="border-app bg-surface"><p className="text-sm text-muted">All projects</p><strong className="mt-2 block text-2xl text-app">{projects.length}</strong></Card>
+        <Card padding="md" className="border-app bg-surface"><p className="text-sm text-muted">In progress</p><strong className="mt-2 block text-2xl text-app">{activeCount}</strong></Card>
+        <Card padding="md" className="border-app bg-surface"><p className="text-sm text-muted">Completed</p><strong className="mt-2 block text-2xl text-app">{completedCount}</strong></Card>
       </section>
 
       <CollectionState loading={query.isLoading} error={query.isError} empty={!query.isLoading && !query.isError && projects.length === 0}>
         <section aria-label="Projects" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => {
             const status = statusStyle[project.status] ?? statusStyle.PLANNING;
-            return <Card as="article" key={project.id} padding="lg" className="flex min-h-52 flex-col border-app bg-[#101010] shadow-card">
+            return <Card as="article" key={project.id} padding="lg" className="flex min-h-52 flex-col border-app bg-surface shadow-card">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-violet-500/10 text-violet-300"><FolderKanban size={18} aria-hidden="true" /></span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-violet-500/10 text-violet-700 dark:text-violet-300"><FolderKanban size={18} aria-hidden="true" /></span>
                   <div className="min-w-0"><h2 className="break-words text-lg font-semibold text-app">{project.name}</h2><Badge className="mt-2" variant={status.variant}>{status.label}</Badge></div>
                 </div>
                 <div className="flex shrink-0 gap-1">

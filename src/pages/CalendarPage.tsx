@@ -47,12 +47,12 @@ export default function CalendarPage() {
     <div className="admin-page-full-width space-y-6">
       <PersonalPageHeader title="Calendar" description="See what is coming up and keep each event’s time and details close at hand." actionLabel="Add event" onAction={() => setIsOpen(true)} />
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <Card padding="lg" className="flex items-center gap-4 border-app bg-[#101010]">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violet-500/10 text-violet-300"><CalendarDays size={21} aria-hidden="true" /></span>
+        <Card padding="lg" className="flex items-center gap-4 border-app bg-surface">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violet-500/10 text-violet-700 dark:text-violet-300"><CalendarDays size={21} aria-hidden="true" /></span>
           <div><p className="text-sm text-muted">Events in your calendar</p><strong className="mt-1 block text-2xl text-app">{events.length}</strong></div>
         </Card>
-        <Card padding="lg" className="flex items-center gap-4 border-app bg-[#101010]">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-500/10 text-sky-300"><Clock3 size={21} aria-hidden="true" /></span>
+        <Card padding="lg" className="flex items-center gap-4 border-app bg-surface">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-500/10 text-sky-700 dark:text-sky-300"><Clock3 size={21} aria-hidden="true" /></span>
           <div><p className="text-sm text-muted">Scheduled</p><strong className="mt-1 block text-2xl text-app">{events.length}</strong></div>
         </Card>
       </div>
@@ -60,14 +60,14 @@ export default function CalendarPage() {
       <CollectionState loading={query.isLoading} error={query.isError} empty={!query.isLoading && !query.isError && events.length === 0}>
         <section aria-label="Calendar events" className="space-y-3">
           {events.map((event) => {
-            return <Card as="article" key={event.id} padding="md" className="grid gap-4 border-app bg-[#101010] sm:grid-cols-[116px_minmax(0,1fr)_auto] sm:items-center">
+            return <Card as="article" key={event.id} padding="md" className="grid gap-4 border-app bg-surface sm:grid-cols-[116px_minmax(0,1fr)_auto] sm:items-center">
               <div className="rounded-2xl bg-surface-soft px-4 py-3 text-center sm:text-left">
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">{formatDate(event.startsAt, { weekday: 'short' })}</p>
                 <p className="mt-1 text-xl font-semibold text-app">{formatDate(event.startsAt, { month: 'short', day: 'numeric' })}</p>
                 <p className="mt-1 text-xs text-muted">{formatTime(event.startsAt)} – {formatTime(event.endsAt)}</p>
               </div>
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2"><h2 className="break-words text-base font-semibold text-app">{event.title}</h2><span className="rounded-full bg-violet-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-violet-300">Scheduled event</span></div>
+                <div className="flex flex-wrap items-center gap-2"><h2 className="break-words text-base font-semibold text-app">{event.title}</h2><span className="rounded-full bg-violet-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">Scheduled event</span></div>
                 <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-muted">{event.description || 'No description added.'}</p>
               </div>
               <div className="flex justify-end gap-1">
