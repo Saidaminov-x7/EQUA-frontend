@@ -1,0 +1,20 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "routes": 2,
+  "pass": 1,
+  "fail": 1,
+  "buttons": 22,
+  "hoverPass": 18,
+  "focusPass": 17,
+  "focusVisible": 17,
+  "focusNotTested": 0,
+  "disabledObserved": 0,
+  "disabledNotTested": 0,
+  "disabledSimulated": 18,
+  "disabledVisualChange": 18,
+  "disabledUnchanged": 0,
+  "browserErrors": [
+    "%o\n\n%s\n\n%s\n TypeError: Cannot read properties of undefined (reading 'publicCrawlerDiscoveryEnabled')\n    at CrawlerPolicy (http://127.0.0.1:5173/src/pages/system/SecurityAccessPage.tsx?t=1795332017302:1747:31)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:12864:12)\n    at renderWithHooks (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:4211:19)\n    at updateFunctionComponent (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:5567:16)\n    at beginWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:6138:20)\n    at runWithFiberInDEV (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:849:66)\n    at performUnitOfWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:8427:92)\n    at workLoopSync (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:8323:37)\n    at renderRootSync (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:8307:6)\n    at performWorkOnRoot (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:7992:27) The above error occurred in the <CrawlerPolicy> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.",
+    "Admin panel crashed: TypeError: Cannot read properties of undefined (reading 'publicCrawlerDiscoveryEnabled')\n    at CrawlerPolicy (http://127.0.0.1:5173/src/pages/system/SecurityAccessPage.tsx?t=1795332017302:1747:31)\n    at Object.react_stack_bottom_frame (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:12864:12)\n    at renderWithHooks (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:4211:19)\n    at updateFunctionComponent (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:5567:16)\n    at beginWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:6138:20)\n    at runWithFiberInDEV (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:849:66)\n    at performUnitOfWork (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:8427:92)\n    at workLoopSync (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:8323:37)\n    at renderRootSync (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:8307:6)\n    at performWorkOnRoot (http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=5f8d140e:7992:27) {componentStack: \n    at CrawlerPolicy (http://127.0.0.1:5173/src/p….0.0.1:5173/src/components/ErrorBoundary.tsx:7:8)}"
+  ]
+}

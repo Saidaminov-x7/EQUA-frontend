@@ -1,0 +1,607 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "routes": 30,
+  "results": [
+    {
+      "route": "/",
+      "status": "PASS",
+      "visibleButtons": 3,
+      "hover": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 3
+      },
+      "issues": []
+    },
+    {
+      "route": "/login",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/products/new",
+      "status": "PASS",
+      "visibleButtons": 30,
+      "hover": {
+        "passed": 30,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 30,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 30
+      },
+      "issues": []
+    },
+    {
+      "route": "/products/edit/fixture",
+      "status": "PASS",
+      "visibleButtons": 30,
+      "hover": {
+        "passed": 30,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 30,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 30
+      },
+      "issues": []
+    },
+    {
+      "route": "/products",
+      "status": "PASS",
+      "visibleButtons": 11,
+      "hover": {
+        "passed": 11,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 11,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 11
+      },
+      "issues": []
+    },
+    {
+      "route": "/categories",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/imports",
+      "status": "PASS",
+      "visibleButtons": 8,
+      "hover": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 8
+      },
+      "issues": []
+    },
+    {
+      "route": "/orders",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/reviews",
+      "status": "PASS",
+      "visibleButtons": 7,
+      "hover": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 7
+      },
+      "issues": []
+    },
+    {
+      "route": "/finance",
+      "status": "PASS",
+      "visibleButtons": 3,
+      "hover": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 3
+      },
+      "issues": []
+    },
+    {
+      "route": "/commerce/promo-codes",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/media",
+      "status": "PASS",
+      "visibleButtons": 9,
+      "hover": {
+        "passed": 9,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 9,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 9
+      },
+      "issues": []
+    },
+    {
+      "route": "/users",
+      "status": "PASS",
+      "visibleButtons": 7,
+      "hover": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 7
+      },
+      "issues": []
+    },
+    {
+      "route": "/users/fixture",
+      "status": "PASS",
+      "visibleButtons": 10,
+      "hover": {
+        "passed": 10,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 10,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 10
+      },
+      "issues": []
+    },
+    {
+      "route": "/audit-log",
+      "status": "PASS",
+      "visibleButtons": 6,
+      "hover": {
+        "passed": 6,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 6,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 6
+      },
+      "issues": []
+    },
+    {
+      "route": "/knowledge",
+      "status": "PASS",
+      "visibleButtons": 7,
+      "hover": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 7
+      },
+      "issues": []
+    },
+    {
+      "route": "/visual-search/audit",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/notifications",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 1
+      },
+      "focus": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 1
+      },
+      "disabled": {
+        "observed": 1,
+        "notTested": 3
+      },
+      "issues": []
+    },
+    {
+      "route": "/analytics",
+      "status": "PASS",
+      "visibleButtons": 8,
+      "hover": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 8
+      },
+      "issues": []
+    },
+    {
+      "route": "/error-logs",
+      "status": "PASS",
+      "visibleButtons": 7,
+      "hover": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 7
+      },
+      "issues": []
+    },
+    {
+      "route": "/profile",
+      "status": "PASS",
+      "visibleButtons": 7,
+      "hover": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 7,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 7
+      },
+      "issues": []
+    },
+    {
+      "route": "/settings",
+      "status": "PASS",
+      "visibleButtons": 8,
+      "hover": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 8
+      },
+      "issues": []
+    },
+    {
+      "route": "/settings/general",
+      "status": "PASS",
+      "visibleButtons": 8,
+      "hover": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 8,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 8
+      },
+      "issues": []
+    },
+    {
+      "route": "/settings/announcements",
+      "status": "PASS",
+      "visibleButtons": 6,
+      "hover": {
+        "passed": 6,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 6,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 6
+      },
+      "issues": []
+    },
+    {
+      "route": "/settings/devices",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/settings/staff",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/system/health",
+      "status": "PASS",
+      "visibleButtons": 4,
+      "hover": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 4,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 4
+      },
+      "issues": []
+    },
+    {
+      "route": "/system/security",
+      "status": "PASS",
+      "visibleButtons": 12,
+      "hover": {
+        "passed": 12,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 12,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 12
+      },
+      "issues": []
+    },
+    {
+      "route": "/system/integrations",
+      "status": "PASS",
+      "visibleButtons": 3,
+      "hover": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 3
+      },
+      "issues": []
+    },
+    {
+      "route": "/not-found-audit",
+      "status": "PASS",
+      "visibleButtons": 3,
+      "hover": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "focus": {
+        "passed": 3,
+        "failed": 0,
+        "notTested": 0
+      },
+      "disabled": {
+        "observed": 0,
+        "notTested": 3
+      },
+      "issues": []
+    }
+  ],
+  "browserErrors": []
+}

@@ -1,0 +1,2321 @@
+{
+  "routeCount": 29,
+  "stateCount": 116,
+  "testedStates": 100,
+  "noCardStates": 16,
+  "notTestedStates": 0,
+  "failures": [],
+  "rowHeightVariances": [],
+  "results": [
+    {
+      "path": "/",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КИТАЙ → УЗБЕКИСТАН\n\nТовары, доставка и реальная прибыль\n\nAI готовит карточки. Решение о публикации всегда принимает адми",
+      "cards": 9,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/login",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ТОЛЬКО ДЛЯ СОТРУДНИКОВ\n\nВход в панель\n\nВведите данные администратора\n\nEmail\nПароль\nВойти в панель\n\nЗащищённый вход в пан",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/new",
+      "width": 375,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Создание товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nСоздайте карточку товара по",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/edit/fixture",
+      "width": 375,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Редактирование товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nРедактирование карточ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КАТАЛОГ\n\nКаталог LOMFINI\nДобавить товар\nПоиск по товарам\nНайти товары\nФильтр по стране\nВсе страны\nКатегория\nВсе категори",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/categories",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "sidebar.section.products\n\nУправление категориями\nДобавить категорию\nКатегория\n\nfixture\n\nАктивна\nТоваров: 2\nТовары катего",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/imports",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ИМПОРТЫ ПАРСЕРА\n\nИмпортированные товары\n1 импортов\nОжидают проверки\nОдобрены\nОтклонены\nПоиск\nПровайдер\nВсе\nСтрана товара",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/orders",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nЗаказы клиентов\nВсе статусы\nНОМЕР\tКЛИЕНТ\tСТАТУС\tСУММА\tДАТА\t\nПОДРОБНЕЕ\n\n#QA-001\tQA\t\nОжидает обработки\n\t100 сум\t",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [
+        {
+          "index": 0,
+          "text": "НОМЕР\tКЛИЕНТ\tСТАТУС\tСУММА\tДАТА\t\nПОДРОБНЕЕ\n\n#QA-001\tQA\t\nОжидает обработки",
+          "scrollWidth": 680,
+          "clientWidth": 341
+        }
+      ],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/reviews",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nМодерация отзывов\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыван",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/finance",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ACTUAL ECONOMICS\n\nРеальная прибыль\n\nВыручка\n\n—\n\nВсе расходы\n\n—\n\nЧистая прибыль\n\n—",
+      "cards": 3,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/commerce/promo-codes",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Скидка не может превышать 15%. Использование учитывается только после успешного оформления заказа.\n\nСоздать промокод\n\nПр",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/media",
+      "width": 375,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Медиа-библиотека\n0 файлов\n0 B занято\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние ра",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Просматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-инфраструктуры не п",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users/fixture",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Назад\nQ\nQA Fixture\nПользователь\nАктивен\nqa@example.test\nДата регистрации: 1 января 2026\nЗаблокировать\nИнформация о польз",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/audit-log",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Журнал действий и безопасности\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние разверты",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/knowledge",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Центр знаний ИИ\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-ин",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/visual-search/audit",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Активность визуального поиска\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыв",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/notifications",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "LOMFINI · УВЕДОМЛЕНИЯ\n\nУведомления\n\n0 новых\n\nПрочитать все\nНет новых уведомлений",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/analytics",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "7 дней\n30 дней\n90 дней\nПроизвольный\nСкачать отчёт (CSV)\nУНИКАЛЬНЫЕ ПОСЕТИТЕЛИ\nНет данных за выбранный период\n\nБез повтор",
+      "cards": 13,
+      "rows": [
+        {
+          "top": 1023.390625,
+          "count": 2,
+          "minHeight": 86.5,
+          "maxHeight": 86.5,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 4,
+              "height": 86.5,
+              "width": 165.5,
+              "text": "НОВЫЕ ПОСЕТИТЕЛИ\n\n0",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 5,
+              "height": 86.5,
+              "width": 165.5,
+              "text": "КУПИЛИ ВПЕРВЫЕ\n\n0",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 1121.890625,
+          "count": 2,
+          "minHeight": 103,
+          "maxHeight": 103,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 6,
+              "height": 103,
+              "width": 165.5,
+              "text": "КОНВЕРСИЯ К ПОКУПКЕ\n\n0.0%",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 7,
+              "height": 103,
+              "width": 165.5,
+              "text": "ДНЕЙ ДО ПОКУПКИ В СРЕДНЕМ\n\n0.0",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/error-logs",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "В ожидании\nРешена\nВсе\nВсе уровни (Severity)\nВсего: 0\nДанные отсутствуют",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/profile",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "A\nСупер-администратор\n\nПоследний вход: Не зафиксирован\nРегистрация: —\nВыйти из аккаунта\nОсновные данные\nИмя\nEmail (тольк",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/general",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Настройки интерфейса\n\nЯзык, цветовая тема и переход на сайт.\n\nЯзык интерфейса\nRU\nЦветовая тема\nПерейти на сайт\nФотографи",
+      "cards": 5,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/announcements",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nВерхняя строка объявлений\n\nЛокализованные сообщения сайта, порядок показа и интервал смены.\n\nИнтервал смены\n5 ",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/devices",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Устройства\n\nАктивные устройства и сеансы вашей учётной записи.\n\nОбновить\n\nКаждая строка — отдельный сеанс входа. При отз",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/staff",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Сотрудники и роли\n\nУправление доступом к разделам панели. Управлять сотрудниками может только супер-администратор.\n\nДоба",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/health",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Статус критических сервисов бэкенда, latency базы данных PostgreSQL, Redis и потребление оперативной памяти.\n\nОбновить\nО",
+      "cards": 5,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/security",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "AI Access & Security\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и ed",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/integrations",
+      "width": 375,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Секреты, ключи и приватные адреса здесь не отображаются.\n\nДля интеграций пока нет диагностических данных.",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/not-found-audit",
+      "width": 375,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "404\n\nЗапрошенный раздел панели недоступен.\n\nНАВИГАЦИЯ\n\nСтраница не найдена\n\nАдрес мог измениться, либо у вашей роли нет ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КИТАЙ → УЗБЕКИСТАН\n\nТовары, доставка и реальная прибыль\n\nAI готовит карточки. Решение о публикации всегда принимает адми",
+      "cards": 9,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/login",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ТОЛЬКО ДЛЯ СОТРУДНИКОВ\n\nВход в панель\n\nВведите данные администратора\n\nEmail\nПароль\nВойти в панель\n\nЗащищённый вход в пан",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/new",
+      "width": 375,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Создание товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nСоздайте карточку товара по",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/edit/fixture",
+      "width": 375,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Редактирование товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nРедактирование карточ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КАТАЛОГ\n\nКаталог LOMFINI\nДобавить товар\nПоиск по товарам\nНайти товары\nФильтр по стране\nВсе страны\nКатегория\nВсе категори",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/categories",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "sidebar.section.products\n\nУправление категориями\nДобавить категорию\nКатегория\n\nfixture\n\nАктивна\nТоваров: 2\nТовары катего",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/imports",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ИМПОРТЫ ПАРСЕРА\n\nИмпортированные товары\n1 импортов\nОжидают проверки\nОдобрены\nОтклонены\nПоиск\nПровайдер\nВсе\nСтрана товара",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/orders",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nЗаказы клиентов\nВсе статусы\nНОМЕР\tКЛИЕНТ\tСТАТУС\tСУММА\tДАТА\t\nПОДРОБНЕЕ\n\n#QA-001\tQA\t\nОжидает обработки\n\t100 сум\t",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [
+        {
+          "index": 0,
+          "text": "НОМЕР\tКЛИЕНТ\tСТАТУС\tСУММА\tДАТА\t\nПОДРОБНЕЕ\n\n#QA-001\tQA\t\nОжидает обработки",
+          "scrollWidth": 680,
+          "clientWidth": 341
+        }
+      ],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/reviews",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nМодерация отзывов\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыван",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/finance",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ACTUAL ECONOMICS\n\nРеальная прибыль\n\nВыручка\n\n1 000 сум\n\nВсе расходы\n\n300 сум\n\nЧистая прибыль\n\n700 сум",
+      "cards": 3,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/commerce/promo-codes",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Скидка не может превышать 15%. Использование учитывается только после успешного оформления заказа.\n\nСоздать промокод\n\nПр",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/media",
+      "width": 375,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Медиа-библиотека\n0 файлов\n0 B занято\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние ра",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Просматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-инфраструктуры не п",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users/fixture",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Назад\nQ\nQA Fixture\nПользователь\nАктивен\nqa@example.test\nДата регистрации: 1 января 2026\nЗаблокировать\nИнформация о польз",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/audit-log",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Журнал действий и безопасности\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние разверты",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/knowledge",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Центр знаний ИИ\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-ин",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/visual-search/audit",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Активность визуального поиска\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыв",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/notifications",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "LOMFINI · УВЕДОМЛЕНИЯ\n\nУведомления\n\n0 новых\n\nПрочитать все\nНет новых уведомлений",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/analytics",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "7 дней\n30 дней\n90 дней\nПроизвольный\nСкачать отчёт (CSV)\nУНИКАЛЬНЫЕ ПОСЕТИТЕЛИ\nНет данных за выбранный период\n\nБез повтор",
+      "cards": 13,
+      "rows": [
+        {
+          "top": 1023.390625,
+          "count": 2,
+          "minHeight": 86.5,
+          "maxHeight": 86.5,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 4,
+              "height": 86.5,
+              "width": 165.5,
+              "text": "НОВЫЕ ПОСЕТИТЕЛИ\n\n0",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 5,
+              "height": 86.5,
+              "width": 165.5,
+              "text": "КУПИЛИ ВПЕРВЫЕ\n\n0",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 1121.890625,
+          "count": 2,
+          "minHeight": 103,
+          "maxHeight": 103,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 6,
+              "height": 103,
+              "width": 165.5,
+              "text": "КОНВЕРСИЯ К ПОКУПКЕ\n\n0.0%",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 7,
+              "height": 103,
+              "width": 165.5,
+              "text": "ДНЕЙ ДО ПОКУПКИ В СРЕДНЕМ\n\n0.0",
+              "gridColumns": "165.5px 165.5px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/error-logs",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "В ожидании\nРешена\nВсе\nВсе уровни (Severity)\nВсего: 0\nДанные отсутствуют",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/profile",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "A\nСупер-администратор\n\nПоследний вход: Не зафиксирован\nРегистрация: —\nВыйти из аккаунта\nОсновные данные\nИмя\nEmail (тольк",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/general",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Настройки интерфейса\n\nЯзык, цветовая тема и переход на сайт.\n\nЯзык интерфейса\nRU\nЦветовая тема\nПерейти на сайт\nФотографи",
+      "cards": 5,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/announcements",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nВерхняя строка объявлений\n\nЛокализованные сообщения сайта, порядок показа и интервал смены.\n\nИнтервал смены\n5 ",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/devices",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Устройства\n\nАктивные устройства и сеансы вашей учётной записи.\n\nОбновить\n\nКаждая строка — отдельный сеанс входа. При отз",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/staff",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Сотрудники и роли\n\nУправление доступом к разделам панели. Управлять сотрудниками может только супер-администратор.\n\nДоба",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/health",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Статус критических сервисов бэкенда, latency базы данных PostgreSQL, Redis и потребление оперативной памяти.\n\nОбновить\nО",
+      "cards": 5,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/security",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "AI Access & Security\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и ed",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/integrations",
+      "width": 375,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Секреты, ключи и приватные адреса здесь не отображаются.\n\nДля интеграций пока нет диагностических данных.",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/not-found-audit",
+      "width": 375,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "404\n\nЗапрошенный раздел панели недоступен.\n\nНАВИГАЦИЯ\n\nСтраница не найдена\n\nАдрес мог измениться, либо у вашей роли нет ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КИТАЙ → УЗБЕКИСТАН\n\nТовары, доставка и реальная прибыль\n\nAI готовит карточки. Решение о публикации всегда принимает адми",
+      "cards": 9,
+      "rows": [
+        {
+          "top": 273.125,
+          "count": 3,
+          "minHeight": 120,
+          "maxHeight": 120,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 1,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Выручка\n1 000 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 120,
+              "width": 362.671875,
+              "text": "Чистая прибыль\n700 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 3,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Заказы\n3",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 409.125,
+          "count": 3,
+          "minHeight": 120,
+          "maxHeight": 120,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 4,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Ожидают проверки\n1",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 5,
+              "height": 120,
+              "width": 362.671875,
+              "text": "Опубликовано\n2",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 6,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Пользователи\n4",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 553.125,
+          "count": 2,
+          "minHeight": 109.125,
+          "maxHeight": 109.125,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 7,
+              "height": 109.125,
+              "width": 552,
+              "text": "Контроль публикации\n\nНи один импортированный товар не появляется на сайт",
+              "gridColumns": "552px 552px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 8,
+              "height": 109.125,
+              "width": 552,
+              "text": "Фактическая экономика\n\nПрибыль учитывает закупку, cargo, комиссии, доста",
+              "gridColumns": "552px 552px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "УПРАВЛЕНИЕ LOMFINI\n\nЕдиный стиль.\nПолный контроль.\n\nТовары, заказы, пользователи и настройки магазина — в защищённой пан",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/new",
+      "width": 1440,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Создание товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nСоздайте карточку товара по",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/edit/fixture",
+      "width": 1440,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Редактирование товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nРедактирование карточ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КАТАЛОГ\n\nКаталог LOMFINI\nДобавить товар\nПоиск по товарам\nНайти товары\nФильтр по стране\nВсе страны\nКатегория\nВсе категори",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/categories",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "sidebar.section.products\n\nУправление категориями\nДобавить категорию\nКатегория\n\nfixture\n\nАктивна\nТоваров: 2\nТовары катего",
+      "cards": 2,
+      "rows": [
+        {
+          "top": 170.546875,
+          "count": 2,
+          "minHeight": 170.125,
+          "maxHeight": 170.125,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 0,
+              "height": 170.125,
+              "width": 365.328125,
+              "text": "Категория\n\nfixture\n\nАктивна\nТоваров: 2\nТовары категории",
+              "gridColumns": "365.328px 365.328px 365.344px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 1,
+              "height": 170.125,
+              "width": 365.328125,
+              "text": "Вторая категория\n\nfixture-2\n\nАктивна\nТоваров: 1\nТовары категории",
+              "gridColumns": "365.328px 365.328px 365.344px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/imports",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ИМПОРТЫ ПАРСЕРА\n\nИмпортированные товары\n1 импортов\nОжидают проверки\nОдобрены\nОтклонены\nПоиск\nПровайдер\nВсе\nСтрана товара",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/orders",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nЗаказы клиентов\nВсе статусы\nНОМЕР\tКЛИЕНТ\tСТАТУС\tСУММА\tДАТА\t\nПОДРОБНЕЕ\n\n#QA-001\tQA\t\nОжидает обработки\n\t100 сум\t",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/reviews",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nМодерация отзывов\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыван",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/finance",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ACTUAL ECONOMICS\n\nРеальная прибыль\n\nВыручка\n\n1 000 сум\n\nВсе расходы\n\n300 сум\n\nЧистая прибыль\n\n700 сум",
+      "cards": 3,
+      "rows": [
+        {
+          "top": 170.546875,
+          "count": 3,
+          "minHeight": 114,
+          "maxHeight": 114,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 0,
+              "height": 114,
+              "width": 362.65625,
+              "text": "Выручка\n\n1 000 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 1,
+              "height": 114,
+              "width": 362.671875,
+              "text": "Все расходы\n\n300 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 114,
+              "width": 362.65625,
+              "text": "Чистая прибыль\n\n700 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/commerce/promo-codes",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Скидка не может превышать 15%. Использование учитывается только после успешного оформления заказа.\n\nСоздать промокод\n\nПр",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/media",
+      "width": 1440,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Медиа-библиотека\n0 файлов\n0 B занято\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние ра",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Просматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-инфраструктуры не п",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users/fixture",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Назад\nQ\nQA Fixture\nПользователь\nАктивен\nqa@example.test\nДата регистрации: 1 января 2026\nЗаблокировать\nИнформация о польз",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/audit-log",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Журнал действий и безопасности\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние разверты",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/knowledge",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Центр знаний ИИ\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-ин",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/visual-search/audit",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Активность визуального поиска\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыв",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/notifications",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "LOMFINI · УВЕДОМЛЕНИЯ\n\nУведомления\n\n0 новых\n\nПрочитать все\nНет новых уведомлений",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/analytics",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "7 дней\n30 дней\n90 дней\nПроизвольный\nСкачать отчёт (CSV)\nУНИКАЛЬНЫЕ ПОСЕТИТЕЛИ\nНет данных за выбранный период\n\nБез повтор",
+      "cards": 13,
+      "rows": [
+        {
+          "top": 164,
+          "count": 4,
+          "minHeight": 203,
+          "maxHeight": 203,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 0,
+              "height": 203,
+              "width": 268,
+              "text": "УНИКАЛЬНЫЕ ПОСЕТИТЕЛИ\nНет данных за выбранный период\n\nБез повторных подс",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 1,
+              "height": 203,
+              "width": 268,
+              "text": "ОПЛАЧЕННЫЕ ЗАКАЗЫ\nНет данных за выбранный период\n\nБез отменённых и возвр",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 203,
+              "width": 268,
+              "text": "ЧИСТАЯ ВЫРУЧКА\nНет данных за выбранный период\n\nОплаченная сумма за вычет",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 3,
+              "height": 203,
+              "width": 268,
+              "text": "НОВЫЕ ТОВАРЫ\nНет данных за выбранный период\n\nДобавлено за указанный пери",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 458.125,
+          "count": 5,
+          "minHeight": 119,
+          "maxHeight": 119,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 4,
+              "height": 119,
+              "width": 214.390625,
+              "text": "НОВЫЕ ПОСЕТИТЕЛИ\n\n0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 5,
+              "height": 119,
+              "width": 214.40625,
+              "text": "КУПИЛИ ВПЕРВЫЕ\n\n0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 6,
+              "height": 119,
+              "width": 214.390625,
+              "text": "КОНВЕРСИЯ К ПОКУПКЕ\n\n0.0%",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 7,
+              "height": 119,
+              "width": 214.40625,
+              "text": "ДНЕЙ ДО ПОКУПКИ В СРЕДНЕМ\n\n0.0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 8,
+              "height": 119,
+              "width": 214.390625,
+              "text": "ТОВАРОВ В ПЕРВОМ ЗАКАЗЕ\n\n0.0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/error-logs",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "В ожидании\nРешена\nВсе\nВсе уровни (Severity)\nВсего: 0\nДанные отсутствуют",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/profile",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "A\nСупер-администратор\n\nПоследний вход: Не зафиксирован\nРегистрация: —\nВыйти из аккаунта\nОсновные данные\nИмя\nEmail (тольк",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/general",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Настройки интерфейса\n\nЯзык, цветовая тема и переход на сайт.\n\nЯзык интерфейса\nRU\nЦветовая тема\nПерейти на сайт\nФотографи",
+      "cards": 5,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/announcements",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nВерхняя строка объявлений\n\nЛокализованные сообщения сайта, порядок показа и интервал смены.\n\nИнтервал смены\n5 ",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/devices",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Устройства\n\nАктивные устройства и сеансы вашей учётной записи.\n\nОбновить\n\nКаждая строка — отдельный сеанс входа. При отз",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/staff",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Сотрудники и роли\n\nУправление доступом к разделам панели. Управлять сотрудниками может только супер-администратор.\n\nДоба",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/health",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Статус критических сервисов бэкенда, latency базы данных PostgreSQL, Redis и потребление оперативной памяти.\n\nОбновить\nО",
+      "cards": 5,
+      "rows": [
+        {
+          "top": 286,
+          "count": 4,
+          "minHeight": 186,
+          "maxHeight": 186,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 1,
+              "height": 186,
+              "width": 268,
+              "text": "BACKEND API\nUP\n1 ms\nВремя выполнения полной серверной проверки",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 186,
+              "width": 268,
+              "text": "POSTGRESQL\nUP\n1 ms\nЗадержка выполнения ping-запроса к БД",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 3,
+              "height": 186,
+              "width": 268,
+              "text": "REDIS CACHE\nUP\n1 ms\nЗадержка ответа кэша и очереди",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 4,
+              "height": 186,
+              "width": 268,
+              "text": "ПАМЯТЬ NODE.JS\nfixture\n1 / 2 MB\nRSS: 1 MB\nИспользовано heap: 50%",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/security",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "AI Access & Security\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и ed",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/integrations",
+      "width": 1440,
+      "theme": "light",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Секреты, ключи и приватные адреса здесь не отображаются.\n\nДля интеграций пока нет диагностических данных.",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/not-found-audit",
+      "width": 1440,
+      "theme": "light",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "404\n\nЗапрошенный раздел панели недоступен.\n\nНАВИГАЦИЯ\n\nСтраница не найдена\n\nАдрес мог измениться, либо у вашей роли нет ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КИТАЙ → УЗБЕКИСТАН\n\nТовары, доставка и реальная прибыль\n\nAI готовит карточки. Решение о публикации всегда принимает адми",
+      "cards": 9,
+      "rows": [
+        {
+          "top": 273.125,
+          "count": 3,
+          "minHeight": 120,
+          "maxHeight": 120,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 1,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Выручка\n1 000 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 120,
+              "width": 362.671875,
+              "text": "Чистая прибыль\n700 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 3,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Заказы\n3",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 409.125,
+          "count": 3,
+          "minHeight": 120,
+          "maxHeight": 120,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 4,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Ожидают проверки\n1",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 5,
+              "height": 120,
+              "width": 362.671875,
+              "text": "Опубликовано\n2",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 6,
+              "height": 120,
+              "width": 362.65625,
+              "text": "Пользователи\n4",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 553.125,
+          "count": 2,
+          "minHeight": 109.125,
+          "maxHeight": 109.125,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 7,
+              "height": 109.125,
+              "width": 552,
+              "text": "Контроль публикации\n\nНи один импортированный товар не появляется на сайт",
+              "gridColumns": "552px 552px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 8,
+              "height": 109.125,
+              "width": 552,
+              "text": "Фактическая экономика\n\nПрибыль учитывает закупку, cargo, комиссии, доста",
+              "gridColumns": "552px 552px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "УПРАВЛЕНИЕ LOMFINI\n\nЕдиный стиль.\nПолный контроль.\n\nТовары, заказы, пользователи и настройки магазина — в защищённой пан",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/new",
+      "width": 1440,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Создание товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nСоздайте карточку товара по",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products/edit/fixture",
+      "width": 1440,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Редактирование товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nРедактирование карточ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/products",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "КАТАЛОГ\n\nКаталог LOMFINI\nДобавить товар\nПоиск по товарам\nНайти товары\nФильтр по стране\nВсе страны\nКатегория\nВсе категори",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/categories",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "sidebar.section.products\n\nУправление категориями\nДобавить категорию\nКатегория\n\nfixture\n\nАктивна\nТоваров: 2\nТовары катего",
+      "cards": 2,
+      "rows": [
+        {
+          "top": 170.546875,
+          "count": 2,
+          "minHeight": 170.125,
+          "maxHeight": 170.125,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 0,
+              "height": 170.125,
+              "width": 365.328125,
+              "text": "Категория\n\nfixture\n\nАктивна\nТоваров: 2\nТовары категории",
+              "gridColumns": "365.328px 365.328px 365.344px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 1,
+              "height": 170.125,
+              "width": 365.328125,
+              "text": "Вторая категория\n\nfixture-2\n\nАктивна\nТоваров: 1\nТовары категории",
+              "gridColumns": "365.328px 365.328px 365.344px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/imports",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ИМПОРТЫ ПАРСЕРА\n\nИмпортированные товары\n1 импортов\nОжидают проверки\nОдобрены\nОтклонены\nПоиск\nПровайдер\nВсе\nСтрана товара",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/orders",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nЗаказы клиентов\nВсе статусы\nНОМЕР\tКЛИЕНТ\tСТАТУС\tСУММА\tДАТА\t\nПОДРОБНЕЕ\n\n#QA-001\tQA\t\nОжидает обработки\n\t100 сум\t",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/reviews",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nМодерация отзывов\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыван",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/finance",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "ACTUAL ECONOMICS\n\nРеальная прибыль\n\nВыручка\n\n1 000 сум\n\nВсе расходы\n\n300 сум\n\nЧистая прибыль\n\n700 сум",
+      "cards": 3,
+      "rows": [
+        {
+          "top": 170.546875,
+          "count": 3,
+          "minHeight": 114,
+          "maxHeight": 114,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 0,
+              "height": 114,
+              "width": 362.65625,
+              "text": "Выручка\n\n1 000 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 1,
+              "height": 114,
+              "width": 362.671875,
+              "text": "Все расходы\n\n300 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 114,
+              "width": 362.65625,
+              "text": "Чистая прибыль\n\n700 сум",
+              "gridColumns": "362.656px 362.672px 362.656px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/commerce/promo-codes",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Скидка не может превышать 15%. Использование учитывается только после успешного оформления заказа.\n\nСоздать промокод\n\nПр",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/media",
+      "width": 1440,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "Медиа-библиотека\n0 файлов\n0 B занято\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние ра",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Просматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-инфраструктуры не п",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/users/fixture",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Назад\nQ\nQA Fixture\nПользователь\nАктивен\nqa@example.test\nДата регистрации: 1 января 2026\nЗаблокировать\nИнформация о польз",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/audit-log",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Журнал действий и безопасности\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние разверты",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/knowledge",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Центр знаний ИИ\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и edge-ин",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/visual-search/audit",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Активность визуального поиска\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертыв",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/notifications",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "LOMFINI · УВЕДОМЛЕНИЯ\n\nУведомления\n\n0 новых\n\nПрочитать все\nНет новых уведомлений",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/analytics",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "7 дней\n30 дней\n90 дней\nПроизвольный\nСкачать отчёт (CSV)\nУНИКАЛЬНЫЕ ПОСЕТИТЕЛИ\nНет данных за выбранный период\n\nБез повтор",
+      "cards": 13,
+      "rows": [
+        {
+          "top": 164,
+          "count": 4,
+          "minHeight": 203,
+          "maxHeight": 203,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 0,
+              "height": 203,
+              "width": 268,
+              "text": "УНИКАЛЬНЫЕ ПОСЕТИТЕЛИ\nНет данных за выбранный период\n\nБез повторных подс",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 1,
+              "height": 203,
+              "width": 268,
+              "text": "ОПЛАЧЕННЫЕ ЗАКАЗЫ\nНет данных за выбранный период\n\nБез отменённых и возвр",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 203,
+              "width": 268,
+              "text": "ЧИСТАЯ ВЫРУЧКА\nНет данных за выбранный период\n\nОплаченная сумма за вычет",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 3,
+              "height": 203,
+              "width": 268,
+              "text": "НОВЫЕ ТОВАРЫ\nНет данных за выбранный период\n\nДобавлено за указанный пери",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            }
+          ]
+        },
+        {
+          "top": 458.125,
+          "count": 5,
+          "minHeight": 119,
+          "maxHeight": 119,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 4,
+              "height": 119,
+              "width": 214.390625,
+              "text": "НОВЫЕ ПОСЕТИТЕЛИ\n\n0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 5,
+              "height": 119,
+              "width": 214.40625,
+              "text": "КУПИЛИ ВПЕРВЫЕ\n\n0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 6,
+              "height": 119,
+              "width": 214.390625,
+              "text": "КОНВЕРСИЯ К ПОКУПКЕ\n\n0.0%",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 7,
+              "height": 119,
+              "width": 214.40625,
+              "text": "ДНЕЙ ДО ПОКУПКИ В СРЕДНЕМ\n\n0.0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 8,
+              "height": 119,
+              "width": 214.390625,
+              "text": "ТОВАРОВ В ПЕРВОМ ЗАКАЗЕ\n\n0.0",
+              "gridColumns": "214.391px 214.406px 214.391px 214.406px 214.391px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/error-logs",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "В ожидании\nРешена\nВсе\nВсе уровни (Severity)\nВсего: 0\nДанные отсутствуют",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/profile",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "A\nСупер-администратор\n\nПоследний вход: Не зафиксирован\nРегистрация: —\nВыйти из аккаунта\nОсновные данные\nИмя\nEmail (тольк",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/general",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Настройки интерфейса\n\nЯзык, цветовая тема и переход на сайт.\n\nЯзык интерфейса\nRU\nЦветовая тема\nПерейти на сайт\nФотографи",
+      "cards": 5,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/announcements",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "COMMERCE\n\nВерхняя строка объявлений\n\nЛокализованные сообщения сайта, порядок показа и интервал смены.\n\nИнтервал смены\n5 ",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/devices",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Устройства\n\nАктивные устройства и сеансы вашей учётной записи.\n\nОбновить\n\nКаждая строка — отдельный сеанс входа. При отз",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/settings/staff",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Сотрудники и роли\n\nУправление доступом к разделам панели. Управлять сотрудниками может только супер-администратор.\n\nДоба",
+      "cards": 2,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/health",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Статус критических сервисов бэкенда, latency базы данных PostgreSQL, Redis и потребление оперативной памяти.\n\nОбновить\nО",
+      "cards": 5,
+      "rows": [
+        {
+          "top": 286,
+          "count": 4,
+          "minHeight": 186,
+          "maxHeight": 186,
+          "heightDelta": 0,
+          "cards": [
+            {
+              "index": 1,
+              "height": 186,
+              "width": 268,
+              "text": "BACKEND API\nUP\n1 ms\nВремя выполнения полной серверной проверки",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 2,
+              "height": 186,
+              "width": 268,
+              "text": "POSTGRESQL\nUP\n1 ms\nЗадержка выполнения ping-запроса к БД",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 3,
+              "height": 186,
+              "width": 268,
+              "text": "REDIS CACHE\nUP\n1 ms\nЗадержка ответа кэша и очереди",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            },
+            {
+              "index": 4,
+              "height": 186,
+              "width": 268,
+              "text": "ПАМЯТЬ NODE.JS\nfixture\n1 / 2 MB\nRSS: 1 MB\nИспользовано heap: 50%",
+              "gridColumns": "268px 268px 268px 268px",
+              "gridAlign": "normal"
+            }
+          ]
+        }
+      ],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/security",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "AI Access & Security\n\nПросматривайте инциденты и версионируемую политику публичных роботов. Состояние развертывания и ed",
+      "cards": 4,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/system/integrations",
+      "width": 1440,
+      "theme": "dark",
+      "status": "TESTED",
+      "routeReady": true,
+      "mainText": "Секреты, ключи и приватные адреса здесь не отображаются.\n\nДля интеграций пока нет диагностических данных.",
+      "cards": 1,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    },
+    {
+      "path": "/not-found-audit",
+      "width": 1440,
+      "theme": "dark",
+      "status": "NO_CARDS",
+      "routeReady": true,
+      "mainText": "404\n\nЗапрошенный раздел панели недоступен.\n\nНАВИГАЦИЯ\n\nСтраница не найдена\n\nАдрес мог измениться, либо у вашей роли нет ",
+      "cards": 0,
+      "rows": [],
+      "cardOverflow": [],
+      "intentionalScrollCards": [],
+      "horizontalOverflow": false,
+      "cardBounds": []
+    }
+  ]
+}

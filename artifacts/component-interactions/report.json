@@ -1,0 +1,533 @@
+{
+  "origin": "http://127.0.0.1:5178",
+  "routes": 28,
+  "selectedRoutes": [
+    "/products/new"
+  ],
+  "routeCoverage": [
+    {
+      "route": "/products/new",
+      "selects": 2,
+      "dropdowns": 1,
+      "finalUrl": "/products/new",
+      "mainText": "Создание товара\nЯЗЫК КОНТЕНТА ТОВАРА\nRU\nЯзык контента товара\nШаг 1 из 6\nОсновная информация\n\nСоздайте карточку товара по шагам\n\nЗаполните карточку товара, добавьте фотографии, затем загрузите GLB-модель для примерочной. Покупатели увидят мо",
+      "status": "PASS"
+    }
+  ],
+  "interactionChecks": [
+    {
+      "route": "/products/new",
+      "component": "Select",
+      "index": 0,
+      "box": {
+        "x": 309,
+        "y": 503.75555419921875,
+        "width": 531,
+        "height": 238
+      }
+    },
+    {
+      "route": "/products/new",
+      "component": "Select",
+      "index": 1,
+      "box": {
+        "x": 856,
+        "y": 505,
+        "width": 531,
+        "height": 54
+      }
+    },
+    {
+      "route": "/products/new",
+      "component": "Dropdown",
+      "index": 0,
+      "box": {
+        "x": 1152,
+        "y": 169,
+        "width": 256,
+        "height": 142
+      }
+    }
+  ],
+  "responsiveThemeChecks": [
+    {
+      "route": "/login",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 1294,
+        "y": 70.25796508789062,
+        "width": 46,
+        "height": 134
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 744.1875,
+        "y": 260.3079833984375,
+        "width": 207.609375,
+        "height": 284
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/login",
+      "theme": "light",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "box": {
+        "x": 257,
+        "y": 70.2542724609375,
+        "width": 46,
+        "height": 134
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "box": {
+        "x": 33,
+        "y": 341.6479797363281,
+        "width": 309,
+        "height": 283.9999694824219
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/login",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 1294,
+        "y": 68.55253601074219,
+        "width": 46,
+        "height": 134
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/products",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 744.1875,
+        "y": 261.546875,
+        "width": 207.609375,
+        "height": 284
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/login",
+      "theme": "dark",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "box": {
+        "x": 257,
+        "y": 70.25686645507812,
+        "width": 46,
+        "height": 134
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/products",
+      "theme": "dark",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "box": {
+        "x": 33,
+        "y": 343.3531494140625,
+        "width": 309,
+        "height": 284
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/products",
+      "theme": "light",
+      "viewport": {
+        "width": 375,
+        "height": 480
+      },
+      "status": "PASS",
+      "flippedAbove": true,
+      "triggerBox": {
+        "x": 33,
+        "y": 411.59375,
+        "width": 309,
+        "height": 44
+      },
+      "box": {
+        "x": 33,
+        "y": 264.3500061035156,
+        "width": 309,
+        "height": 146
+      }
+    },
+    {
+      "route": "/products/new",
+      "component": "ProductFormModal Dropdown",
+      "theme": "light",
+      "viewport": {
+        "width": 375,
+        "height": 320
+      },
+      "status": "PASS",
+      "flippedAbove": true,
+      "triggerBox": {
+        "x": 16,
+        "y": 159,
+        "width": 343,
+        "height": 44
+      },
+      "box": {
+        "x": 16,
+        "y": 13.757416725158691,
+        "width": 343,
+        "height": 141.99999904632568
+      }
+    }
+  ],
+  "issues": [],
+  "browserErrors": [],
+  "networkResponses": [
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/admin/site-settings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/capabilities",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/backend/auth/refresh",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/admin/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/admin/site-settings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/backend/api/v1/capabilities",
+      "status": 200
+    }
+  ]
+}

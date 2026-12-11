@@ -1,0 +1,17 @@
+{
+  "origin": "http://127.0.0.1:5173",
+  "routes": 2,
+  "pass": 2,
+  "fail": 0,
+  "buttons": 22,
+  "hoverPass": 22,
+  "focusPass": 22,
+  "focusVisible": 22,
+  "focusNotTested": 0,
+  "disabledObserved": 0,
+  "disabledNotTested": 0,
+  "disabledSimulated": 22,
+  "disabledVisualChange": 22,
+  "disabledUnchanged": 0,
+  "browserErrors": []
+}
